@@ -31,6 +31,7 @@ pub(crate) async fn workspace_desktop(
     spec: &crate::virtual_device::Instance,
     mut stop: watch::Receiver<bool>,
     ready: tokio::sync::oneshot::Sender<()>,
+    progress: &(dyn Fn(&'static str) + Sync),
 ) -> Result<()> {
     let mut install = Installation::lock(&spec.home)?;
     let id = spec.identity("source.payload")?;
@@ -65,6 +66,7 @@ pub(crate) async fn workspace_desktop(
         execute: Process(stop.clone()),
     };
     let result = async {
+        progress("boot");
         let managed = engine::ensure(&mut backend, &spec.home, &user, &spec.bundle, true).await?;
         backend.env.extend(managed);
         let lima = backend

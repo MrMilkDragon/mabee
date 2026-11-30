@@ -122,6 +122,7 @@ impl Workspace {
             d.resources = Some(profile);
             d.runtime_state = "starting".into();
             d.start_error.clear();
+            d.start_phase = "prepare".into();
             Ok(())
         })?;
         let d = state
@@ -148,6 +149,8 @@ impl Workspace {
             let _finished = done.drop_guard();
             let (ready, up) = oneshot::channel();
             let home = w.device_home(&id);
+            #[cfg(not(target_os = "android"))]
+            let progress_workspace = w.clone();
             let mut job = tokio::task::spawn_blocking(move || -> Result<()> {
                 let setup = crate::deployment::Setup::load()?;
                 let runtime = tokio::runtime::Builder::new_current_thread()
@@ -174,7 +177,20 @@ impl Workspace {
                         slot,
                         locale: setup.language.code().into(),
                     };
-                    runtime.block_on(spec.run(&d.kind, stop, ready))?;
+                    runtime.block_on(spec.run_with_progress(&d.kind, stop, ready, &|phase| {
+                        let result = progress_workspace.write_registry(|registry, _| {
+                            if let Some(device) = registry.devices.iter_mut().find(|device| {
+                                device.id == d.id && device.runtime_state == "starting"
+                            }) {
+                                device.start_phase = phase.into();
+                            }
+                            Ok(())
+                        });
+                        if let Err(error) = result {
+                            eprintln!("Device {} progress: {error}", d.id);
+                        }
+                        progress_workspace.peers.signal();
+                    }))?;
                 }
                 Ok(())
             });
@@ -210,6 +226,7 @@ impl Workspace {
             }) {
                 d.runtime_state = state.into();
                 d.start_error = reason;
+                d.start_phase.clear();
             }
             Ok(())
         });

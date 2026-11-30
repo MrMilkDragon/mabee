@@ -7,7 +7,7 @@ use ai_phone_api::wire::{self, GeoPoint, LocationState};
 use iced::{
     Color, Element, Event, Length, Point, Rectangle, Renderer, Size, Subscription, Task, Theme,
     Vector, mouse,
-    widget::{canvas, column, container, image, row, space, stack, svg, text, toggler},
+    widget::{canvas, column, image, row, space, stack, text, toggler},
 };
 use std::{
     collections::HashMap,
@@ -242,7 +242,7 @@ impl Location {
                 return self.load_tiles();
             }
             Message::Enabled(on) => {
-                return self.save(client, on, on && self.point().is_none(), false);
+                return self.save(client, on, false, false);
             }
             Message::Follow => return self.save(client, true, true, false),
             Message::Apply => return self.save(client, true, false, false),
@@ -396,29 +396,6 @@ impl Location {
                     );
                 }
             }
-            body = body.push(
-                row![
-                    field(
-                        locale.tr("纬度"),
-                        &self.latitude,
-                        Message::Latitude,
-                        editable
-                    ),
-                    field(
-                        locale.tr("经度"),
-                        &self.longitude,
-                        Message::Longitude,
-                        editable
-                    ),
-                    action_button(
-                        locale.tr("应用"),
-                        (editable && (self.dirty || !self.error.is_empty()))
-                            .then_some(Message::Apply)
-                    )
-                ]
-                .spacing(8)
-                .align_y(iced::Bottom),
-            );
             if self.edit || !self.route.is_empty() {
                 body = body.push(
                     row![
@@ -447,24 +424,37 @@ impl Location {
                 );
             }
         } else if self.state.is_some() {
-            let locate = Icon::LocateFixed
-                .view()
-                .width(28)
-                .height(28)
-                .style(|_, _| svg::Style {
-                    color: Some(style::MUTED),
-                });
-            let enable = text_button(locale.tr("开启"))
-                .style(style::primary)
-                .on_press_maybe((!self.saving).then_some(Message::Enabled(true)));
             body = body.push(
-                container(column![locate, enable].spacing(24).align_x(iced::Center))
-                    .width(Length::Fill)
-                    .align_x(iced::Center)
-                    .padding([32, 0]),
+                text_button(locale.tr("跟随宿主位置"))
+                    .on_press_maybe(editable.then_some(Message::Follow)),
             );
         }
         if let Some(state) = &self.state {
+            body = body.push(
+                row![
+                    field(
+                        locale.tr("纬度"),
+                        &self.latitude,
+                        Message::Latitude,
+                        editable
+                    ),
+                    field(
+                        locale.tr("经度"),
+                        &self.longitude,
+                        Message::Longitude,
+                        editable
+                    ),
+                    action_button(
+                        locale.tr(if enabled { "应用" } else { "开启" }),
+                        (editable
+                            && (self.dirty || !enabled || !self.error.is_empty())
+                            && self.point().is_some())
+                        .then_some(Message::Apply)
+                    )
+                ]
+                .spacing(8)
+                .align_y(iced::Bottom),
+            );
             body = body.push(
                 column(state.devices.iter().map(|d| {
                     let name = devices

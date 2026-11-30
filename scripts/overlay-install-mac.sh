@@ -7,7 +7,7 @@ mkdir -p "$mount" "$RUNNER_TEMP/overlay-installed"
 codesign --verify --strict "$image"
 hdiutil attach -readonly -nobrowse -mountpoint "$mount" "$image"
 if [[ -d $install ]]; then rm -rf "$install"; fi
-ditto "$mount/AImanity.app" "$install"
+ditto "$mount/${2:?Expected application bundle name}" "$install"
 hdiutil detach "$mount"
 codesign --verify --deep --strict "$install"
 binary=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$install/Contents/Info.plist")

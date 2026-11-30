@@ -1,4 +1,6 @@
-# mabee · 1.0.0 Hydrogen 开发交接
+# mabee · 虚拟设备开发交接
+
+0.0.7 Fluorine 从 Hydrogen 分线提交 0665f33 建立发行分支，包含原定 0.0.6 hotfix1。0.0.6 用户在同一操作系统账户手动覆盖安装，0.0.5 保留独立工作区。
 
 开发线为 `virtual-devices`。mabee 让一个主 Agent 在授权的 Android、Linux、宿主机或已配对设备上工作。官网、宣传片及历史 Releases 和 PR 归本产品。应用兼容层和 RAP Office 属于独立产品 tony。
 

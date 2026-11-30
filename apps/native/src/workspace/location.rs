@@ -8,7 +8,7 @@ impl Workspace {
         &self,
         q: wire::LocationUpdate,
     ) -> Result<wire::LocationState> {
-        let mut sessions = self.location.lock().await;
+        let _edit = self.location.lock().await;
         let mut s: wire::LocationState = self.get("location")?;
         if !q.request_id.is_empty() && s.request_id == q.request_id {
             return Ok(s);
@@ -77,7 +77,7 @@ impl Workspace {
             .collect();
         self.store_location(&s)?;
         self.location_changed.notify_one();
-        sessions.clear();
+        self.changed();
         Ok(s)
     }
     fn store_location(&self, s: &wire::LocationState) -> Result<()> {
@@ -91,7 +91,7 @@ impl Workspace {
         mut state: wire::LocationState,
         sessions: &mut std::collections::HashMap<String, CancellationToken>,
         send_all: bool,
-    ) -> Result<wire::LocationState> {
+    ) -> Result<()> {
         let fix = wire::LocationFix {
             enabled: state.enabled,
             point: state.point,
@@ -154,7 +154,10 @@ impl Workspace {
                         "stopped" | "stopping" | "deleting" | "failed" | "starting"
                     )
                 {
-                    self.owned_location(&device, &fix).await
+                    tokio::time::timeout(Duration::from_secs(2), self.owned_location(&device, &fix))
+                        .await
+                        .map_err(|e| e.into())
+                        .and_then(|result| result)
                 } else {
                     Ok(None)
                 };
@@ -197,9 +200,15 @@ impl Workspace {
             .await;
         receipts.sort_by_key(|i| i.0);
         state.devices = receipts.into_iter().map(|v| v.1).collect();
-        self.store_location(&state)?;
-        self.changed();
-        Ok(state)
+        // An edit can commit while the previous coordinates are in flight.
+        let tx = self.db.begin_write()?;
+        let current: wire::LocationState = read(&tx.open_table(RECORDS)?, "location")?;
+        if current.revision == state.revision {
+            put(&tx, "location", &state)?;
+            tx.commit()?;
+            self.changed();
+        }
+        Ok(())
     }
     async fn owned_location(
         &self,
@@ -251,6 +260,9 @@ impl Workspace {
         wake: Arc<Notify>,
         mut devices: watch::Receiver<u64>,
     ) {
+        let mut sessions = std::collections::HashMap::new();
+        let mut delivered_revision = None;
+        wake.notify_one();
         loop {
             let moving = weak
                 .upgrade()
@@ -265,7 +277,6 @@ impl Workspace {
             let Some(w) = weak.upgrade() else {
                 break;
             };
-            let mut sessions = w.location.lock().await;
             let Ok(mut state) = w.get::<wire::LocationState>("location") else {
                 continue;
             };
@@ -282,9 +293,44 @@ impl Workspace {
                 }
                 state.updated_at_ms = now;
             }
-            if let Err(e) = w.deliver_location(state, &mut sessions, tick).await {
+            let revision = state.revision;
+            let send_all = tick || delivered_revision != Some(revision);
+            if let Err(e) = w.deliver_location(state, &mut sessions, send_all).await {
                 eprintln!("Workspace location: {e}");
+            } else {
+                delivered_revision = Some(revision);
             }
         }
     }
+}
+
+#[cfg(test)]
+#[tokio::test]
+async fn late_device_receipt_preserves_a_new_manual_location() -> Result<()> {
+    let folder = tempfile::tempdir()?;
+    let workspace = Workspace::open(folder.path())?;
+    let edit = |request: &str, revision, latitude| wire::LocationUpdate {
+        enabled: true,
+        request_id: request.into(),
+        expected_revision: revision,
+        point: Some(wire::GeoPoint {
+            latitude,
+            longitude: 121.,
+            accuracy_m: 5.,
+        }),
+        speed_kph: 5.,
+        ..Default::default()
+    };
+    let first = workspace.set_location(edit("first", 0, 30.)).await?;
+    let next = workspace
+        .set_location(edit("next", first.revision, 31.))
+        .await?;
+    workspace
+        .deliver_location(first, &mut Default::default(), true)
+        .await?;
+    let current: wire::LocationState = workspace.get("location")?;
+    assert_eq!(current.revision, next.revision);
+    assert_eq!(current.point, next.point);
+    assert_eq!(current.source, "manual");
+    Ok(())
 }

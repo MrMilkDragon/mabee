@@ -127,7 +127,12 @@ impl Client {
     pub async fn capture_workbench(&self, name: &str) -> Result<()> {
         let result = timeout(Duration::from_secs(60), async {
             loop {
-                if self.window.title()? == "mabee" {
+                let title = if std::env::var("AIMANITY_QA_PHASE").as_deref() == Ok("baseline") {
+                    "AImanity"
+                } else {
+                    "mabee"
+                };
+                if self.window.title()? == title {
                     let (frame, _, _) = self.pixels()?;
                     let (w, h) = frame.dimensions();
                     let composer_visible = w > h

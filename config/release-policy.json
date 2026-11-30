@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
-  "release_name": "Hydrogen",
-  "release_notes": "Development baseline for the virtual-device workspace, branched from Fluorine and its hotfix work.",
+  "version": "0.0.7",
+  "release_name": "Fluorine",
+  "release_notes": "Recover interrupted device setup and conversations, follow startup on the canvas, and apply location changes independently. Includes offline multilingual Copilot and Markdown skill import.",
   "source_preview": {
     "license": "Apache-2.0",
     "remote_publication_authorized": false,

@@ -63,7 +63,7 @@ pub(crate) struct Workspace {
     changes: watch::Sender<u64>,
     live: std::sync::Mutex<Option<conversation::LiveReply>>,
     ready: Arc<Notify>,
-    location: tokio::sync::Mutex<std::collections::HashMap<String, CancellationToken>>,
+    location: tokio::sync::Mutex<()>,
     location_changed: Arc<Notify>,
     shutdown: CancellationToken,
     run: std::sync::Mutex<std::collections::BTreeMap<String, scheduling::Active>>,

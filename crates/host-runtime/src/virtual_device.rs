@@ -41,6 +41,16 @@ impl Instance {
         stop: watch::Receiver<bool>,
         ready: oneshot::Sender<()>,
     ) -> Result<()> {
+        self.run_with_progress(kind, stop, ready, &|_| {}).await
+    }
+
+    pub async fn run_with_progress(
+        self,
+        kind: &str,
+        stop: watch::Receiver<bool>,
+        ready: oneshot::Sender<()>,
+        progress: &(dyn Fn(&'static str) + Sync),
+    ) -> Result<()> {
         if kind == "phone" && self.slot >= 65 {
             return Err(Error::Invalid("device_ports_exhausted"));
         }
@@ -68,13 +78,15 @@ impl Instance {
             let root = self.home.join("user");
             phone_apps(&root, &self.bundle, self.identity("source.payload")?, &stop)?;
             drop(install);
-            return android::session::workspace(phone, &root, self.slot, stop, ready).await;
+            progress("boot");
+            return android::session::workspace(phone, &root, self.slot, stop, ready, progress)
+                .await;
         }
         if kind != "desktop" {
             return Err(Error::Invalid("device_kind"));
         }
         #[cfg(target_os = "macos")]
-        return crate::unix_initializer::workspace_desktop(&self, stop, ready).await;
+        return crate::unix_initializer::workspace_desktop(&self, stop, ready, progress).await;
         #[cfg(any(windows, all(target_os = "linux", target_arch = "x86_64")))]
         {
             let bundle = self.bundle.join("qemu");
@@ -85,6 +97,7 @@ impl Instance {
                 .map_err(|_| Error::Invalid("host_profile"))?;
             crate::filesystem::directory(&home, true)?;
             let port = crate::qemu_host::running_control(&home)?.unwrap_or(19061 + self.slot);
+            progress("boot");
             let result = crate::qemu_host::ensure(
                 &bundle,
                 &home,

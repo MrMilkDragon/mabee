@@ -62,9 +62,7 @@ impl Device for Adb {
                     tokio::io::copy(&mut apk, &mut stream).await?;
                     let mut receipt = Vec::new();
                     stream.take(65537).read_to_end(&mut receipt).await?;
-                    if !receipt.trim_ascii().ends_with(b"Success") {
-                        return Err(Error::Invalid("phone_input_install_unknown"));
-                    }
+                    check_install_receipt(&receipt)?;
                     Ok(receipt)
                 }
                 _ => Err(Error::Invalid("phone_input_command_unknown")),
@@ -79,4 +77,45 @@ impl Device for Adb {
             .map(|s| s.trim().to_owned())
             .map_err(|_| Error::Invalid("phone_input_observation"))
     }
+}
+
+fn check_install_receipt(receipt: &[u8]) -> Result<()> {
+    let message = String::from_utf8_lossy(receipt);
+    if message.trim() == "Success" {
+        return Ok(());
+    }
+    let failure = message
+        .lines()
+        .find_map(|line| line.trim().strip_prefix("Failure ["));
+    let code = failure.and_then(|reason| reason.split([':', ']']).next());
+    Err(match code {
+        Some("INSTALL_FAILED_INSUFFICIENT_STORAGE") => Error::LowSpace,
+        Some("INSTALL_FAILED_UPDATE_INCOMPATIBLE") => {
+            Error::Invalid("phone_input_signature_conflict")
+        }
+        Some("INSTALL_FAILED_VERSION_DOWNGRADE") => Error::Invalid("phone_input_version_downgrade"),
+        _ => Error::Invalid("phone_input_install_unknown"),
+    })
+}
+
+#[cfg(test)]
+#[test]
+fn distinguishes_package_rejection_from_a_missing_receipt() {
+    assert!(check_install_receipt(b"Success\n").is_ok());
+    assert_eq!(
+        check_install_receipt(b"Failure [INSTALL_FAILED_INSUFFICIENT_STORAGE]")
+            .unwrap_err()
+            .code(),
+        "source_resource_space"
+    );
+    assert_eq!(
+        check_install_receipt(
+            b"Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: signatures do not match]"
+        )
+        .unwrap_err()
+        .code(),
+        "phone_input_signature_conflict"
+    );
+    assert!(check_install_receipt(b"No Success").is_err());
+    assert!(check_install_receipt(b"").is_err());
 }

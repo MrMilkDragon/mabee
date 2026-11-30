@@ -378,7 +378,7 @@ async fn configure(
             Stage::InstallUnknown
         })?;
         // The guest package version is the receipt. A later explicit repair may retry the same -r install.
-        let _ = adb
+        let install = adb
             .execute(
                 &["install", "--no-incremental", "-r", "--user", "0", apk],
                 60,
@@ -388,7 +388,9 @@ async fn configure(
             .await?
             .is_none_or(|version| version < VERSION)
         {
-            return Err(Error::Invalid("phone_input_install_unknown"));
+            return Err(install
+                .err()
+                .unwrap_or(Error::Invalid("phone_input_install_unknown")));
         }
         changed = true;
     }

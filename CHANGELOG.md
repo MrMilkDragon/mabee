@@ -5,13 +5,17 @@
 Keep the Fluorine virtual-device line, its hotfix work and published installers under mabee.
 
 
-## 0.0.6 hotfix1 · Fluorine
+## 0.0.7 Fluorine
+
+- See each virtual device on the canvas while it loads components, boots and connects. A failed start leaves its diagnostic and a retry action in place.
+- Save a location edit while an earlier delivery is pending. Each guest has its own delivery timeout.
+- This release incorporates the following fixes and features from the 0.0.6 hotfix candidate.
 
 - Repair an interrupted Android input installation. Display the Linux guest while its desktop is empty. Recover a partially installed Linux runtime in place.
 - Release canceled model and device requests so the next conversation can run. Apply location changes to each available device in the background.
 - Use offline multilingual Whisper Base for Copilot. Keep speech across short pauses and ignore isolated microphone impulses.
 - Import skills from Markdown files and URLs. Pair external chat channels and resume queued messages after reopening.
-- Install the hotfix over 0.0.6 to keep the workspace. The hotfix uses the signed Fluorine update channel.
+- Install 0.0.7 manually over 0.0.6 under the same system account to reuse its workspace. 0.0.5 uses a separate data directory.
 
 ## 0.0.6 Fluorine
 

@@ -47,7 +47,7 @@ jobs:
           printf 'AIMANITY_QA_ROOT=%s\n' "$RUNNER_TEMP/overlay-profile" >> "$GITHUB_ENV"
       - name: Install original DMG
         if: runner.os == 'macOS'
-        run: bash scripts/overlay-install-mac.sh "$RUNNER_TEMP/original/"*.dmg
+        run: bash scripts/overlay-install-mac.sh "$RUNNER_TEMP/original/"*.dmg AImanity.app
       - name: Install original EXE
         if: runner.os == 'Windows'
         shell: pwsh
@@ -73,11 +73,11 @@ jobs:
           set -euo pipefail
           [[ $FACTORY =~ ^[0-9]+$ ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$FACTORY" |
-            jq -e '.path == ".github/workflows/client-factory.yml" and .head_sha=="54be836db330b23b655b8b60b73ead02ca46dc8e" and .conclusion=="success"' >/dev/null
+            jq -e --arg sha "$GITHUB_SHA" '.path == ".github/workflows/client-factory.yml" and .head_sha==$sha and .conclusion=="success"' >/dev/null
           gh run download "$FACTORY" --name "complete-$PLATFORM-installer" --dir "$RUNNER_TEMP/hotfix"
       - name: Replace installed Mac app at its original location
         if: runner.os == 'macOS'
-        run: bash scripts/overlay-install-mac.sh "$RUNNER_TEMP/hotfix/"*.dmg
+        run: bash scripts/overlay-install-mac.sh "$RUNNER_TEMP/hotfix/"*.dmg mabee.app
       - name: Install Windows update over the original location
         if: runner.os == 'Windows'
         shell: pwsh

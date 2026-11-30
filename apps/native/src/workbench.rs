@@ -329,7 +329,8 @@ impl App {
     }
     fn rearrange(&mut self, animate: bool) {
         let on_canvas = |d: &stage::Device| {
-            connection::reachable(&d.info) && !self.device_admin.issues.contains_key(&d.info.id)
+            (connection::reachable(&d.info) && !self.device_admin.issues.contains_key(&d.info.id))
+                || (!d.info.paired && matches!(d.info.runtime_state.as_str(), "starting" | "booted" | "failed"))
         };
         let mut home = Layout::home(
             WORKBENCH,
@@ -808,7 +809,12 @@ impl App {
                         .modes
                         .observe_chat(&self.chat.state)
                         .map(Message::Modes);
-                    return Task::batch([task, speech, todos]);
+                    let location = if self.popup && self.panel == Panel::Location {
+                        self.location.update(location::Message::Load, client).map(Message::Location)
+                    } else {
+                        Task::none()
+                    };
+                    return Task::batch([task, speech, todos, location]);
                 }
             }
             Message::Conversation(chat::Message::Todos(click)) => {
@@ -2466,14 +2472,29 @@ impl App {
                 board_widgets.push(pin(label).x(h.x).y(h.y).into());
             }
             if d.frame.is_none() && tile.screen.intersects(&board) {
-                let status = if connection::reachable(&d.info) {
-                    self.locale.tr("正在连接…")
-                } else {
-                    self.locale.tr("已断开")
+                let mut body = column![].spacing(8).align_x(iced::Center);
+                let status = match d.info.runtime_state.as_str() {
+                    "failed" => "启动失败",
+                    "starting" => match d.info.start_phase.as_str() {
+                        "prepare" => "正在加载组件",
+                        "input" => "正在连接输入",
+                        _ => "正在启动设备",
+                    },
+                    _ => "正在连接…",
                 };
+                body = body.push(text(self.locale.tr(status)).size(13).color(style::FOREGROUND));
+                if let Some(issue) = self.device_admin.issues.get(&d.info.id) {
+                    body = body.push(text(&issue.reason).size(12).center());
+                }
+                if status == "启动失败" {
+                    body = body.push(
+                        controls::text_button(self.locale.tr("重试"))
+                            .on_press(Message::Devices(devices::Message::Repair(d.info.id.clone())))
+                    );
+                }
                 let rect = tile.screen;
                 board_widgets.push(
-                    pin(container(text(status).size(13).color(style::MUTED))
+                    pin(container(body).padding(8).clip(true)
                         .center(Length::Fill)
                         .width(rect.width)
                         .height(rect.height))

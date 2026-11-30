@@ -1,6 +1,6 @@
 # mabee
 
-**1.0.0 Hydrogen · in development**
+**0.0.7 Fluorine · release candidate**
 
 mabee is the virtual-device workspace. The Fluorine release and its hotfix development history are preserved here. [Developer handoff and acceptance criteria](docs/public/development.zh-CN.md) · [Original 0.0.6 installers](https://github.com/MrMilkDragon/mabee/releases/tag/v0.0.6)
 

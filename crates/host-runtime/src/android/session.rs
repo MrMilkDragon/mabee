@@ -24,6 +24,7 @@ pub(crate) async fn workspace(
     slot: u16,
     mut stop: tokio::sync::watch::Receiver<bool>,
     ready: tokio::sync::oneshot::Sender<()>,
+    progress: &(dyn Fn(&'static str) + Sync),
 ) -> crate::Result<()> {
     use ai_phone_api::wire::NativeAndroidInputSetup;
     let ports = plan::Ports {
@@ -51,6 +52,7 @@ pub(crate) async fn workspace(
     };
     let started = process::start(plan, &mut stop, async |_, _| Ok(())).await?;
     let provision = async |stop: tokio::sync::watch::Receiver<bool>| -> crate::Result<()> {
+        progress("input");
         super::input::setup_at(ports.adb, setup, stop).await?;
         let _ = ready.send(());
         Ok(())

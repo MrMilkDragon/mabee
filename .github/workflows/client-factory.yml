@@ -87,12 +87,14 @@ jobs:
           run-id: ${{ inputs.guest_run || github.run_id }}
           path: dist/windows-guest
       - name: Extract the published Windows Android runtime
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $PSNativeCommandUseErrorActionPreference = $true
           $previous = Join-Path $env:RUNNER_TEMP 'europium.exe'
-          curl.exe -fLsS --retry 3 -o $previous 'https://github.com/MrMilkDragon/mabee/releases/download/v0.0.5/AImanity-0.0.5-windows-x64-setup.exe'
+          gh release download v0.0.5 --repo $env:GITHUB_REPOSITORY --pattern AImanity-0.0.5-windows-x64-setup.exe --output $previous
           if ((Get-FileHash $previous).Hash -ne '6fde29eb0fea8a8d7daab9d79a2163022c57d95eeb4b614b3fb14dbd0038937e') { throw 'Published EXE identity differs' }
           $stage = Join-Path $env:RUNNER_TEMP 'shipped-aosp'
           cargo run --quiet --locked -p ai-phone-release-tools -- windows-factory unpack . $previous $stage '{app}\host\android.payload'
@@ -225,10 +227,12 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/mac-linux
       - name: Reuse the published Avo and AOSP runtime
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           dmg="$RUNNER_TEMP/europium.dmg"
-          curl -fLsS --retry 3 -o "$dmg" https://github.com/MrMilkDragon/mabee/releases/download/v0.0.5/AImanity-0.0.5-macos-arm64.dmg
+          gh release download v0.0.5 --repo "$GITHUB_REPOSITORY" --pattern AImanity-0.0.5-macos-arm64.dmg --output "$dmg"
           echo "c33cf818b29ccfb4198e97052e0820c68d528e634003c35f249eb5e7618c434f  $dmg" | shasum -a 256 -c -
           codesign --verify --strict "$dmg"
           mount="$RUNNER_TEMP/europium-image"

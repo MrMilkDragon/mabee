@@ -35,9 +35,14 @@ jobs:
         run: rustup toolchain install 1.96.0 --profile minimal
       - name: Prepare the qualified Windows x64 QEMU component
         id: build
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
-          cargo +1.96.0 run --locked -p ai-phone-release-tools -- windows-factory qemu . dist/windows-qemu
+          $previous = Join-Path $env:RUNNER_TEMP 'calcium.exe'
+          gh release download v0.0.3 --repo $env:GITHUB_REPOSITORY --pattern AImanity-0.0.3-windows-x64-setup.exe --output $previous
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo +1.96.0 run --locked -p ai-phone-release-tools -- windows-factory qemu . dist/windows-qemu $previous
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $identity = (Get-FileHash dist/windows-qemu/windows-qemu.json -Algorithm SHA256).Hash.ToLowerInvariant()
           Set-Content -NoNewline -Encoding ascii dist/windows-qemu/identity.txt $identity
