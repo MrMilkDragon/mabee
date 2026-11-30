@@ -2,6 +2,8 @@
 
 0.0.7 Fluorine 从 Hydrogen 分线提交 0665f33 建立发行分支，包含原定 0.0.6 hotfix1。0.0.6 用户在同一操作系统账户手动覆盖安装，0.0.5 保留独立工作区。
 
+在构建机上检出 `codex/mabee-0.0.7`。本次交付两个完整离线安装包，分别为 `dist/mabee-0.0.7-windows-x64-setup.exe` 和 `dist/mabee-0.0.7-macos-arm64.dmg`。两端的工具链、客体镜像准备和打包命令见[桌面安装包构建流程](../../.github/workflows/client-factory.yml)。
+
 开发线为 `virtual-devices`。mabee 让一个主 Agent 在授权的 Android、Linux、宿主机或已配对设备上工作。官网、宣传片及历史 Releases 和 PR 归本产品。应用兼容层和 RAP Office 属于独立产品 tony。
 
 ## 基线与交接资料

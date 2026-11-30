@@ -2,6 +2,10 @@
 
 ## 0.0.7 Fluorine · release candidate
 
+The planned installers are a complete offline EXE for Windows 11 x64 and a complete offline DMG for Apple Silicon Macs.
+
+本次计划发行 Windows 11 x64 的 EXE 和 Apple Silicon Mac 的 DMG，两者均为完整离线安装包。
+
 Android input setup retries an interrupted installation after checking the installed package. The Linux guest can present its first frame on an empty desktop. Canceling a run releases the conversation immediately. Location changes are saved before reaching each available device. Offline Copilot uses multilingual Whisper Base and keeps speech on both sides of a short pause.
 
 Android 输入组件安装中断后会核对设备内版本并重试。Linux 空桌面可直接显示首帧。取消任务后，对话即可继续。位置模拟先保存选点，再逐台下发。Copilot 使用内置的多语言 Whisper Base，短暂停顿时保留前后的语音。

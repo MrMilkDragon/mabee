@@ -4023,8 +4023,8 @@
     },
     {
       "path": "docs/public/development.zh-CN.md",
-      "size": 7115,
-      "sha256": "ff0c8741ce9bea3f3805553539d5b50815ab80973dff92f71904c9bb4e442a4b"
+      "size": 7428,
+      "sha256": "b4020188cfff909af351ceb1c3b13699d7410defc46dd99c3131c5cd19aab0da"
     },
     {
       "path": "docs/public/distribution-requirements.md",
@@ -4743,8 +4743,8 @@
     },
     {
       "path": "docs/public/release-status.md",
-      "size": 10008,
-      "sha256": "d4b36f2789d450eba11b93b1c6c366d4eb1d2251ec491af06f0094bde592dbd9"
+      "size": 10241,
+      "sha256": "7075c738bfbc1eb489992b24863c8edbcbd8913c6e6a97255747e217092ca59d"
     },
     {
       "path": "docs/public/runtime-bundles.md",
