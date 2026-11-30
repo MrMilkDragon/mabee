@@ -31,6 +31,18 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Compile Mac icon appearances
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p "$RUNNER_TEMP/tony-icons"
+          xcrun actool --platform macosx --minimum-deployment-target 15.0 --app-icon Tony --output-partial-info-plist "$RUNNER_TEMP/tony-icons/icons.plist" --compile "$RUNNER_TEMP/tony-icons" icons/Tony.icon
+          test -s "$RUNNER_TEMP/tony-icons/Assets.car"
+      - name: Save compiled Mac icons
+        if: runner.os == 'macOS'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: tony-mac-icons
+          path: ${{ runner.temp }}/tony-icons
       - name: Rust toolchain
         shell: bash
         run: |

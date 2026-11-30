@@ -63,8 +63,8 @@
     },
     {
       "path": ".github/workflows/client.yml",
-      "size": 5664,
-      "sha256": "36a6ea3181e2ab15459524933c68759e5faf7db31ef3bc1bda4e5a301f91e1f8"
+      "size": 6304,
+      "sha256": "2b62ce5c33130c4f317046256218b462285fb8bba06e5ee440ad9ffb529db5b9"
     },
     {
       "path": ".github/workflows/linux-backend.yml",
@@ -168,13 +168,13 @@
     },
     {
       "path": "README.en.md",
-      "size": 3507,
-      "sha256": "b271b0dbce74e9013b70af05485aff751bbeead7ac2a1e6d617b3ce39b2904b0"
+      "size": 3495,
+      "sha256": "6329b1fcbc0d2162e9b487971d79839fc0f3e7614ba9a81e5c58ce2506e26bfc"
     },
     {
       "path": "README.md",
-      "size": 6196,
-      "sha256": "da397482bd5f24ac4f0c8b5baa48a1098ceb73f414400e6ba4db9d0c37171d21"
+      "size": 6176,
+      "sha256": "b3ea4ef5e1cda4020a9de9e4ca87987c9b9a73f59bbdd98b3e2d2006160547b9"
     },
     {
       "path": "SECURITY.md",
@@ -337,14 +337,29 @@
       "sha256": "215af35a3a47cccb6300f58454245845a616d1a7215241e30e19db227e6a28de"
     },
     {
+      "path": "apps/native/icons/Tony.icon/Assets/Day.png",
+      "size": 859983,
+      "sha256": "37335ea80b885e9a9b58d6414d6d9f053beaa11df9d5afe3bf5b8d9a959e4451"
+    },
+    {
+      "path": "apps/native/icons/Tony.icon/Assets/Night.png",
+      "size": 832507,
+      "sha256": "f3de7cf46f183270d44a86bd6b63c7b5e1df050beba8e2a183f6670b6b7b0b0e"
+    },
+    {
+      "path": "apps/native/icons/Tony.icon/icon.json",
+      "size": 425,
+      "sha256": "a31d67bac5a98001de014fc20b322e8a7d18117418d0f231b8e8666ecdaf2576"
+    },
+    {
       "path": "apps/native/icons/icon.icns",
-      "size": 47906,
-      "sha256": "27e944a0da0c90eb7bf0a2e5241520e03e3dd991a42726a010b738731e40eaca"
+      "size": 1503575,
+      "sha256": "e5bafcc743d4d6fd8c3ca5768a45c17db8a6d05c2866974a099423c228c74228"
     },
     {
       "path": "apps/native/icons/icon.ico",
-      "size": 8581,
-      "sha256": "a20c4e4317b7dbdc5a4a0193290a483f0d2739e2f16bbbfec71edb4fd1bfd2b6"
+      "size": 104560,
+      "sha256": "881e292ee72dbab731dbbe464abc99d883937b3ecb400f9e73b2922cf2efe5dc"
     },
     {
       "path": "apps/native/icons/source.svg",
@@ -4598,43 +4613,43 @@
     },
     {
       "path": "docs/public/readme.ar.md",
-      "size": 2608,
-      "sha256": "94c69f7ae15567ceaf90b4557e8f1ffd4875378ba5c5b8a4c21068da02ecb8fc"
+      "size": 2600,
+      "sha256": "66566dde3518af15ac384c5b375409d9f957429d19702d75212278e5a2e1914a"
     },
     {
       "path": "docs/public/readme.de.md",
-      "size": 1883,
-      "sha256": "cfafb7b46c6e7a5db0ba943e8e8212bed72aa1fd28815fca7f84f727c4e04040"
+      "size": 1875,
+      "sha256": "2d3ed08d3c549ad903d9f8ad9fdd49e4d3ea91623078ac3422ffc263b4b8f5e5"
     },
     {
       "path": "docs/public/readme.es.md",
-      "size": 1902,
-      "sha256": "60ea67615fcabe695ec7606586460f4c896d0fbe7f2b04caa4e5d9b562a53e32"
+      "size": 1894,
+      "sha256": "35b01dfb6716dd8edf279386cc5bc9039378c1e48178a363af2606cdc147b1bd"
     },
     {
       "path": "docs/public/readme.fr.md",
-      "size": 2027,
-      "sha256": "9f1e951b60d939a2c1dbebcfa28b0190e98f232d7970057a90c767f632456264"
+      "size": 2019,
+      "sha256": "cc7e6bf157dedeba5336933cb4aedf22a7dc04fd2cf494eae3211a5f1e1cf0b5"
     },
     {
       "path": "docs/public/readme.ja.md",
-      "size": 2087,
-      "sha256": "6e0b07084d510c0ad39b746b2e7c066fd21b633777e56e16e1d043461fee83ab"
+      "size": 2079,
+      "sha256": "955b8778b2c048ae70b61ef1ea0a56bcf40d82a7bfeb6919e7db76c82f8407e2"
     },
     {
       "path": "docs/public/readme.ko.md",
-      "size": 2048,
-      "sha256": "7085bcabd6dcb0d4327d4c20cf744b60c2337db40024179316872bf2551b37d8"
+      "size": 2040,
+      "sha256": "38aa66589b8f5ffb3f34347b79bec50e2ec9e0288a8df48cba9b9baeba705568"
     },
     {
       "path": "docs/public/readme.ru.md",
-      "size": 2994,
-      "sha256": "3fd995227f86c247a376ab284e76635154e815cdddae8d26ac4fe817ab884a97"
+      "size": 2986,
+      "sha256": "f1f21997bfdef77ba85e2fe5eab59252576c35def7719768300be7248aecd423"
     },
     {
       "path": "docs/public/readme.zh-TW.md",
-      "size": 1558,
-      "sha256": "dd8edc8fd626db9bef71de59b07efb6668588e06f1624bd72762991375c9928f"
+      "size": 1550,
+      "sha256": "32a12d1f5e019254f1f1416cddc2ec0dd4acd1d0939ccf0fac599ec485f6889b"
     },
     {
       "path": "docs/public/release-roadmap.en.md",

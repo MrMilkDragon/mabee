@@ -1,10 +1,10 @@
-# AImanity 0.0.6 Fluorine
+# Tony 0.0.6 Fluorine
 
 [English](../../README.md) · [全部語言](../../README.md) · Apache-2.0
 
 ## 下載與現況
 
-[下載 0.0.6 Fluorine](https://github.com/MrMilkDragon/AImanity/releases/tag/v0.0.6) · [安裝驗收與實機覆蓋](release-status.md)
+[下載 0.0.6 Fluorine](https://github.com/MrMilkDragon/Tony/releases/tag/v0.0.6) · [安裝驗收與實機覆蓋](release-status.md)
 
 0.0.6 採全新安裝。工作區第一次開啟時沒有裝置。可按需建立 Android 或 Linux 客體，配對遠端裝置，或授權當前任務使用本機桌面。
 

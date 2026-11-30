@@ -1,10 +1,10 @@
-# AImanity 0.0.6 Fluorine
+# Tony 0.0.6 Fluorine
 
 [English](../../README.md) · [Todos los idiomas](../../README.md) · Apache-2.0
 
 ## Descargas y estado
 
-[Descargar 0.0.6 Fluorine](https://github.com/MrMilkDragon/AImanity/releases/tag/v0.0.6) · [Pruebas de instalación y hardware verificado](release-status.md)
+[Descargar 0.0.6 Fluorine](https://github.com/MrMilkDragon/Tony/releases/tag/v0.0.6) · [Pruebas de instalación y hardware verificado](release-status.md)
 
 Instala 0.0.6 como una instalación nueva. El espacio de trabajo se abre sin dispositivos. Puedes crear invitados Android o Linux, vincular un dispositivo remoto o autorizar el uso del escritorio local para una tarea concreta.
 

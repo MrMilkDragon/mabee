@@ -1,10 +1,10 @@
-# AImanity 0.0.6 Fluorine
+# Tony 0.0.6 Fluorine
 
 [English](../../README.md) · [جميع اللغات](../../README.md) · Apache-2.0
 
 ## التنزيل والحالة
 
-[تنزيل 0.0.6 Fluorine](https://github.com/MrMilkDragon/AImanity/releases/tag/v0.0.6) · [نتائج التثبيت والأجهزة التي خضعت للاختبار](release-status.md)
+[تنزيل 0.0.6 Fluorine](https://github.com/MrMilkDragon/Tony/releases/tag/v0.0.6) · [نتائج التثبيت والأجهزة التي خضعت للاختبار](release-status.md)
 
 ثبّت الإصدار 0.0.6 تثبيتًا جديدًا. تفتح مساحة العمل للمرة الأولى بلا أجهزة. يمكنك إنشاء أجهزة Android أو Linux افتراضية حسب الحاجة، أو إقران جهاز بعيد، أو منح مهمة واحدة إذن الوصول إلى سطح مكتب المضيف.
 
