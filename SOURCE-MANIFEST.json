@@ -63,8 +63,8 @@
     },
     {
       "path": ".github/workflows/client.yml",
-      "size": 5664,
-      "sha256": "36a6ea3181e2ab15459524933c68759e5faf7db31ef3bc1bda4e5a301f91e1f8"
+      "size": 6304,
+      "sha256": "2b62ce5c33130c4f317046256218b462285fb8bba06e5ee440ad9ffb529db5b9"
     },
     {
       "path": ".github/workflows/linux-backend.yml",
@@ -337,14 +337,29 @@
       "sha256": "215af35a3a47cccb6300f58454245845a616d1a7215241e30e19db227e6a28de"
     },
     {
+      "path": "apps/native/icons/Tony.icon/Assets/Day.png",
+      "size": 859983,
+      "sha256": "37335ea80b885e9a9b58d6414d6d9f053beaa11df9d5afe3bf5b8d9a959e4451"
+    },
+    {
+      "path": "apps/native/icons/Tony.icon/Assets/Night.png",
+      "size": 832507,
+      "sha256": "f3de7cf46f183270d44a86bd6b63c7b5e1df050beba8e2a183f6670b6b7b0b0e"
+    },
+    {
+      "path": "apps/native/icons/Tony.icon/icon.json",
+      "size": 425,
+      "sha256": "a31d67bac5a98001de014fc20b322e8a7d18117418d0f231b8e8666ecdaf2576"
+    },
+    {
       "path": "apps/native/icons/icon.icns",
-      "size": 47906,
-      "sha256": "27e944a0da0c90eb7bf0a2e5241520e03e3dd991a42726a010b738731e40eaca"
+      "size": 1503575,
+      "sha256": "e5bafcc743d4d6fd8c3ca5768a45c17db8a6d05c2866974a099423c228c74228"
     },
     {
       "path": "apps/native/icons/icon.ico",
-      "size": 8581,
-      "sha256": "a20c4e4317b7dbdc5a4a0193290a483f0d2739e2f16bbbfec71edb4fd1bfd2b6"
+      "size": 104560,
+      "sha256": "881e292ee72dbab731dbbe464abc99d883937b3ecb400f9e73b2922cf2efe5dc"
     },
     {
       "path": "apps/native/icons/source.svg",

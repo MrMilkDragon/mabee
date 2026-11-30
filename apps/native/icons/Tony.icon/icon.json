@@ -1,0 +1,17 @@
+{
+  "groups": [{
+    "name": "Tony",
+    "layers": [{
+      "name": "Portrait",
+      "glass": false,
+      "image-name-specializations": [
+        { "value": "Day.png" },
+        { "appearance": "dark", "value": "Night.png" }
+      ]
+    }],
+    "shadow": { "kind": "none", "opacity": 0 },
+    "specular": false,
+    "translucency": { "enabled": false, "value": 0 }
+  }],
+  "supported-platforms": { "squares": ["macOS"] }
+}
