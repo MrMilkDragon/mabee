@@ -1,4 +1,4 @@
-# AImanity
+# Tony
 
 English · [简体中文](#简体中文) · [繁體中文](docs/public/readme.zh-TW.md) · [日本語](docs/public/readme.ja.md) · [한국어](docs/public/readme.ko.md) · [Deutsch](docs/public/readme.de.md) · [Français](docs/public/readme.fr.md) · [Español](docs/public/readme.es.md) · [Русский](docs/public/readme.ru.md) · [العربية](docs/public/readme.ar.md)
 
@@ -6,7 +6,7 @@ An agent that listens while it works, explores on its own, and learns from using
 
 ## Downloads
 
-[Download 0.0.6 Fluorine](https://github.com/MrMilkDragon/AImanity/releases/tag/v0.0.6) · [Platform acceptance and hardware coverage](docs/public/release-status.md)
+[Download 0.0.6 Fluorine](https://github.com/MrMilkDragon/Tony/releases/tag/v0.0.6) · [Platform acceptance and hardware coverage](docs/public/release-status.md)
 
 [Installation guide](docs/public/release-status.md) · [Uninstall](docs/public/release-status.md#uninstall)
 
@@ -36,7 +36,7 @@ Fluorine starts with zero devices. Add Android or Linux guests, pair a remote co
 
 Agents plan from current device observations and record their actions and results. Cargo builds the project. Device disks, accounts and attachments stay in the local installation.
 
-[Architecture](docs/public/architecture.en.md) · [Documentation](docs/public/index.md) · [Contributing](CONTRIBUTING.md) · [Report an issue](https://github.com/MrMilkDragon/AImanity/issues/new/choose)
+[Architecture](docs/public/architecture.en.md) · [Documentation](docs/public/index.md) · [Contributing](CONTRIBUTING.md) · [Report an issue](https://github.com/MrMilkDragon/Tony/issues/new/choose)
 
 ## Roadmap
 
@@ -56,7 +56,7 @@ Original code is licensed under [Apache-2.0](LICENSE). Third-party components re
 
 ## 下载
 
-[下载 0.0.6 Fluorine](https://github.com/MrMilkDragon/AImanity/releases/tag/v0.0.6) · [各平台安装验收与实体机覆盖](docs/public/release-status.md)
+[下载 0.0.6 Fluorine](https://github.com/MrMilkDragon/Tony/releases/tag/v0.0.6) · [各平台安装验收与实体机覆盖](docs/public/release-status.md)
 
 [安装指南](docs/public/release-status.md) · [卸载](docs/public/release-status.md#卸载)
 
@@ -80,7 +80,7 @@ Original code is licensed under [Apache-2.0](LICENSE). Third-party components re
 
 Agent 根据当前设备画面操作，动作账本保留执行过程和结果。设备盘、账号、聊天和附件保存在本地安装目录或数据库中。
 
-[架构与目录](docs/public/architecture.zh-CN.md) · [文档](docs/public/index.md) · [参与贡献](CONTRIBUTING.md) · [提交问题](https://github.com/MrMilkDragon/AImanity/issues/new/choose)
+[架构与目录](docs/public/architecture.zh-CN.md) · [文档](docs/public/index.md) · [参与贡献](CONTRIBUTING.md) · [提交问题](https://github.com/MrMilkDragon/Tony/issues/new/choose)
 
 ## 后续开发
 

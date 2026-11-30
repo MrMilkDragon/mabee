@@ -1,10 +1,10 @@
-# AImanity 0.0.6 Fluorine
+# Tony 0.0.6 Fluorine
 
 [English](../../README.md) · [전체 언어](../../README.md) · Apache-2.0
 
 ## 다운로드와 현황
 
-[0.0.6 Fluorine 다운로드](https://github.com/MrMilkDragon/AImanity/releases/tag/v0.0.6) · [설치 검증 및 실기기 확인 현황](release-status.md)
+[0.0.6 Fluorine 다운로드](https://github.com/MrMilkDragon/Tony/releases/tag/v0.0.6) · [설치 검증 및 실기기 확인 현황](release-status.md)
 
 0.0.6은 새로 설치합니다. 처음에는 연결된 기기 없이 작업 공간이 열립니다. 필요할 때 Android 또는 Linux 게스트를 만들거나 원격 기기를 페어링할 수 있습니다. 호스트 데스크톱 접근 권한은 작업별로 부여합니다.
 
