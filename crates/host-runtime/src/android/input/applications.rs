@@ -80,9 +80,6 @@ impl Application {
         if observe {
             return Err(Error::Invalid("phone_application_not_ready"));
         }
-        if !present && self.pending {
-            return Err(Error::Invalid("phone_application_install_unknown"));
-        }
         if !present {
             let intent = NativeAndroidApplicationIntent {
                 version: 2,
@@ -95,11 +92,13 @@ impl Application {
                 .to_str()
                 .ok_or(Error::Invalid("phone_application_resource"))?;
             // No -r: even a concurrently installed user's app is never replaced.
-            let _ = adb
+            let install = adb
                 .execute(&["install", "--no-incremental", "--user", "0", path], 60)
                 .await;
             if !self.present(adb).await? {
-                return Err(Error::Invalid("phone_application_install_unknown"));
+                return Err(install
+                    .err()
+                    .unwrap_or(Error::Invalid("phone_application_install_unknown")));
             }
         }
         let mut changed = !present;
@@ -474,7 +473,7 @@ mod tests {
         assert_eq!(phone.count("install"), 0);
     }
     #[tokio::test]
-    async fn unknown_install_observes_presence_but_absence_never_replays() {
+    async fn lost_install_receipt_is_reconciled_before_explicit_repair() {
         for visible in [true, false] {
             let root = tempfile::tempdir().unwrap();
             resources(root.path());
@@ -486,9 +485,15 @@ mod tests {
             let first = apps.configure(&state, &mut phone, false).await;
             assert_eq!(first.is_ok(), visible);
             let apps = Applications::load(root.path(), &state).unwrap();
-            let second = apps.configure(&state, &mut phone, false).await;
-            assert_eq!(second.is_ok(), visible);
-            assert_eq!(phone.count("install"), if visible { 2 } else { 1 });
+            let attempts = phone.count("install");
+            assert_eq!(
+                apps.configure(&state, &mut phone, true).await.is_ok(),
+                visible
+            );
+            assert_eq!(phone.count("install"), attempts);
+            phone.visible = true;
+            assert!(apps.configure(&state, &mut phone, false).await.is_ok());
+            assert_eq!(phone.count("install"), if visible { 2 } else { 3 });
         }
     }
     #[tokio::test]

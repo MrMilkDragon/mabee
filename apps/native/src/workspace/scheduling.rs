@@ -378,6 +378,109 @@ mod tests {
     use tokio::sync::{Semaphore, mpsc};
     use tokio_tungstenite::tungstenite::{Message as Frame, client::IntoClientRequest};
 
+    fn configure_local_model(w: &Workspace, address: std::net::SocketAddr) -> Result<()> {
+        let tx = w.db.begin_write()?;
+        put(
+            &tx,
+            "registry",
+            &wire::RegistryState {
+                active_agent_id: "agent".into(),
+                agents: vec![wire::RegisteredAgent {
+                    id: "agent".into(),
+                    model_connection_id: "model".into(),
+                    ..Default::default()
+                }],
+                ..Default::default()
+            },
+        )?;
+        put(
+            &tx,
+            "model/model",
+            &wire::ModelDraft {
+                provider: "compatible".into(),
+                protocol: "chat-completions".into(),
+                base_url: format!("http://{address}/v1"),
+                model: "isolated".into(),
+                ..Default::default()
+            },
+        )?;
+        tx.commit()?;
+        Ok(())
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn cancelling_a_stalled_model_allows_the_next_message_without_refresh() -> Result<()> {
+        let root = tempfile::tempdir()?;
+        let w = Workspace::open(root.path())?;
+        let listener = tokio::net::TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).await?;
+        configure_local_model(&w, listener.local_addr()?)?;
+        let first_request = Arc::new(tokio::sync::Notify::new());
+        let arrived = first_request.clone();
+        let count = Arc::new(std::sync::atomic::AtomicUsize::new(0));
+        let handler = move || {
+            let first = count.fetch_add(1, std::sync::atomic::Ordering::Relaxed) == 0;
+            let arrived = arrived.clone();
+            async move {
+                if first {
+                    arrived.notify_one();
+                    std::future::pending::<()>().await;
+                }
+                (
+                    [("content-type", "text/event-stream")],
+                    "data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\"second reply\"},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n",
+                )
+            }
+        };
+        let server = tokio::spawn(async move {
+            axum::serve(
+                listener,
+                Router::new().route("/v1/chat/completions", post(handler)),
+            )
+            .await
+        });
+        w.run();
+        let send = |id: &str| {
+            w.submit(wire::ChatSendRequest {
+                request_id: id.into(),
+                text: id.into(),
+                ..Default::default()
+            })
+        };
+        let limit = Duration::from_secs(5);
+        let first = send("first")?;
+        tokio::time::timeout(limit, first_request.notified()).await?;
+        w.control(
+            wire::ChatRunRequest {
+                run_id: "first".into(),
+                ..Default::default()
+            },
+            false,
+        )?;
+        let mut changes = w.subscribe();
+        let second = send("second")?;
+        assert_eq!(second.conversation_id, first.conversation_id);
+        tokio::time::timeout(limit, async {
+            loop {
+                let history = w.history(wire::ChatHistoryRequest {
+                    limit: 12,
+                    ..Default::default()
+                })?;
+                if history
+                    .messages
+                    .iter()
+                    .any(|m| m.text == "second reply" && !m.active)
+                {
+                    return Result::Ok(());
+                }
+                changes.changed().await?;
+            }
+        })
+        .await??;
+        w.stop().await;
+        server.abort();
+        Ok(())
+    }
+
     #[tokio::test(flavor = "multi_thread", worker_threads = 3)]
     async fn busy_primary_delegates_another_devices_notice_and_location_reaches_both() -> Result<()>
     {
@@ -454,32 +557,7 @@ mod tests {
             )
             .await
         });
-        let tx = w.db.begin_write()?;
-        put(
-            &tx,
-            "registry",
-            &wire::RegistryState {
-                active_agent_id: "agent".into(),
-                agents: vec![wire::RegisteredAgent {
-                    id: "agent".into(),
-                    model_connection_id: "model".into(),
-                    ..Default::default()
-                }],
-                ..Default::default()
-            },
-        )?;
-        put(
-            &tx,
-            "model/model",
-            &wire::ModelDraft {
-                provider: "compatible".into(),
-                protocol: "chat-completions".into(),
-                base_url: format!("http://{address}/v1"),
-                model: "isolated".into(),
-                ..Default::default()
-            },
-        )?;
-        tx.commit()?;
+        configure_local_model(&w, address)?;
         let address = w.peers.listen(&w, 0).await?;
         let mut senders = vec![];
         let mut peers = vec![];
@@ -583,6 +661,15 @@ mod tests {
             2
         );
 
+        w.start_pairing(
+            wire::DevicePairRequest {
+                id: "offline".into(),
+                name: "Offline phone".into(),
+                kind: "phone".into(),
+            },
+            address.port(),
+        )
+        .await?;
         let point = wire::GeoPoint {
             latitude: 31.,
             longitude: 121.,
@@ -597,13 +684,20 @@ mod tests {
                 ..Default::default()
             })
             .await?;
-        assert!(s.enabled && s.devices.len() == 2);
+        assert!(s.enabled && s.devices.len() == 3);
         let mut delivery = w.subscribe();
         tokio::time::timeout(limit, async {
             loop {
                 let current: wire::LocationState = w.get("location")?;
-                if current.devices.len() == 2
-                    && current.devices.iter().all(|receipt| receipt.status == "applied")
+                if current.devices.len() == 3
+                    && current.devices.iter().all(|receipt| {
+                        receipt.status
+                            == if receipt.device_id == "offline" {
+                                "pending"
+                            } else {
+                                "applied"
+                            }
+                    })
                 {
                     break;
                 }

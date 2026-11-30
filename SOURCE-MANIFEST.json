@@ -133,8 +133,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size": 6127,
-      "sha256": "e8736256a5b81b8028b5eabdbeb621c4e8e015decf1720ae43d0c308aff9a95e"
+      "size": 6130,
+      "sha256": "2b27015620f3d6a2fafd4cc8f3dab9c6177825c27592bef1a9a2d713748e558a"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -483,8 +483,8 @@
     },
     {
       "path": "apps/native/src/devices.rs",
-      "size": 30453,
-      "sha256": "a56b47c6799ee9fd528e72b1aeba213e3207dac37a8bec1a7f0aac937343502a"
+      "size": 30707,
+      "sha256": "7f6156e6d1c33941fdcaa8ff528a54605407e8f3c37c7ae567da7f1fa84ff5fb"
     },
     {
       "path": "apps/native/src/documents/android.rs",
@@ -728,8 +728,8 @@
     },
     {
       "path": "apps/native/src/workbench.rs",
-      "size": 109225,
-      "sha256": "ab2d90b92c15f9924aaf61357f8bd1cd1bfab08d88c6f6e908aa04c8c8df5bbf"
+      "size": 110018,
+      "sha256": "645c9e85c2fba7abfe336480ba04856a20a8a2ed3c1f93b61410bb19c1810e7e"
     },
     {
       "path": "apps/native/src/workspace/channels.rs",
@@ -763,8 +763,8 @@
     },
     {
       "path": "apps/native/src/workspace/location.rs",
-      "size": 13007,
-      "sha256": "64a13c6bd5d53c8789d1850e96c05570a80516ab28ab74b3027b32fb7043a71c"
+      "size": 13048,
+      "sha256": "e7cad6fdb5517940be4246a3a35c1b20985c7f1f64a063c4afee2b183979bb6f"
     },
     {
       "path": "apps/native/src/workspace/modes.rs",
@@ -798,8 +798,8 @@
     },
     {
       "path": "apps/native/src/workspace/scheduling.rs",
-      "size": 26364,
-      "sha256": "5bc58fa7a53bd1cabe835f927a9abb27deb2917f31588363034d2d61fe3b16e9"
+      "size": 29738,
+      "sha256": "4af16310328fbe7cd2e1d0f243cf88600839db8991a8f511b4fdeb17dfcfd049"
     },
     {
       "path": "apps/native/src/workspace/skills.rs",
@@ -3118,13 +3118,13 @@
     },
     {
       "path": "crates/host-runtime/src/android/input/applications.rs",
-      "size": 19413,
-      "sha256": "d3137ccd9685d914cc041db2249ce75bea6a4e9ab852bfc98ea4ad1b9dad619f"
+      "size": 19592,
+      "sha256": "7571b9bc40d92ad7214f181e4708baf22965e964be52d2ed5d31b9bf2f4060b3"
     },
     {
       "path": "crates/host-runtime/src/android/input/device.rs",
-      "size": 4664,
-      "sha256": "09265b0615a08baf0cf89396e135eed41b09a181752c9463cd8d30440621b5f4"
+      "size": 4843,
+      "sha256": "b971deb8b84d1ff30ab7b0ddb240e905d9aacb54d05dd5126e6ce0577709eb51"
     },
     {
       "path": "crates/host-runtime/src/android/input/policy.rs",
@@ -4033,13 +4033,13 @@
     },
     {
       "path": "docs/public/distribution.en.md",
-      "size": 1065,
-      "sha256": "155ec19169c273e7d75736d13bb4ca9f9d367dfd4b84cc6176a2fb045bc12231"
+      "size": 1277,
+      "sha256": "e0f95648a6a420858d4bc19d1e50c7e8145edbe0aab967bd36ef05206f3b49ee"
     },
     {
       "path": "docs/public/distribution.zh-CN.md",
-      "size": 941,
-      "sha256": "2fe5801d8235ac1f389ed7c4d141d4c32c6bbf237b76e7547ae1b6dbc13b975f"
+      "size": 1082,
+      "sha256": "17ef7e3772484d1734bb6f9f928f385c029b85e3c4032c701aca74d079cc3d17"
     },
     {
       "path": "docs/public/engineering/android-corresponding-source.md",
@@ -4733,18 +4733,18 @@
     },
     {
       "path": "docs/public/release-roadmap.en.md",
-      "size": 3736,
-      "sha256": "b5524cf45c61b65b2c82e4007f00408ad553931d92f80e988c90d9c2595ec229"
+      "size": 3739,
+      "sha256": "59238a5b7a9547cc1fcd4461ca1eb68c49a0b5ba2fa8a966e24d17570c44c91b"
     },
     {
       "path": "docs/public/release-roadmap.zh-CN.md",
-      "size": 3176,
-      "sha256": "2bded0edcd7bf8747933073a931db2c1ff750c17e08c59eb6d886411e8e504f3"
+      "size": 3181,
+      "sha256": "3937bf8ae7e479dfa488c453d1e6d92cc9879f030de6c43a2ac45e996b4be40d"
     },
     {
       "path": "docs/public/release-status.md",
-      "size": 9564,
-      "sha256": "7a18242ba9b7b269286557286ea2d7a72ade44e0ac997645a4ae027097fc3727"
+      "size": 10008,
+      "sha256": "d4b36f2789d450eba11b93b1c6c366d4eb1d2251ec491af06f0094bde592dbd9"
     },
     {
       "path": "docs/public/runtime-bundles.md",

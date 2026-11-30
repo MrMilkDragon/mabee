@@ -15,7 +15,7 @@
 
 Fluorine 采用全新安装。Android 包内附带来宾模板。在 Android 上创建本地虚拟机需要 ARM64 宿主、root 授权和支持自定义虚拟机的 Android 虚拟化框架（AVF）。用户可以先进入空工作区，使用录音时才申请麦克风权限。
 
-## 0.0.7 · iPhone 与 iPad
+## 后续 iPhone 与 iPad 工作
 
 计划用一个通用客户端支持 iOS 和 iPadOS，共用横屏工作台。两种设备各自验收本地运行与系统权限后进入 TestFlight。
 

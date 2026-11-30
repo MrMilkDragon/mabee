@@ -38,6 +38,7 @@ pub enum Message {
     Discard,
     Save,
     Saved(Result<wire::RegistryState, String>),
+    Created(wire::RegistryState, wire::DeviceStartRequest),
     Resource(Field, u32),
     Start(wire::DeviceStartRequest),
     Installed(
@@ -333,17 +334,20 @@ impl Devices {
                         resources: Some(self.resources),
                     });
                     return Task::perform(
-                        async move {
-                            let state: wire::RegistryState =
-                                client.rpc("registry/device-save", draft).await?;
-                            match start {
-                                Some(q) => client.rpc("registry/device-start", q).await,
-                                None => Ok(state),
-                            }
+                        async move { client.rpc("registry/device-save", draft).await },
+                        move |result| match (result, start.clone()) {
+                            (Ok(state), Some(request)) => Message::Created(state, request),
+                            (result, _) => Message::Saved(result),
                         },
-                        Message::Saved,
                     );
                 }
+            }
+            Message::Created(state, request) => {
+                self.busy = false;
+                self.draft = None;
+                self.selected = request.device_id.clone();
+                self.registry = Some(state);
+                return self.launch(Startup::Virtual(request), client);
             }
             Message::Saved(r) => {
                 self.busy = false;

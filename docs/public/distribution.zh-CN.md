@@ -2,7 +2,7 @@
 
 [English](distribution.en.md)
 
-0.0.6 Fluorine 正在开发，采用全新安装方式，应用标识为 `dev.aimanity.workspace`。正式发布后，安装对应平台的客户端，选好语言即可进入工作台，在设置里配置模型。零台设备也能开始使用。
+0.0.6 Fluorine 已发行。0.0.7 候选沿用应用标识 `dev.aimanity.workspace`。新版发包后，退出 0.0.6，登录私有仓库下载对应平台安装包，用同一操作系统账户安装并保留原工作区目录。在 macOS 上，用访达将已退出的 AImanity.app 改名为 mabee.app，再从新 DMG 拖入替换。全新安装可选择语言，从零台设备开始。
 
 ## 本地工作区
 

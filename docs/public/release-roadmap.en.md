@@ -15,7 +15,7 @@ Fluorine starts with an empty workspace backed by an embedded Rust database. Add
 
 Install Fluorine as a fresh client. The Android package includes its guest templates. Creating local guests on Android requires an ARM64 host with root access and Android Virtualization Framework (AVF) custom VM support. The empty workspace opens before any guest or microphone permission is requested.
 
-## 0.0.7 · iPhone and iPad
+## Future iPhone and iPad work
 
 Plan one universal iOS and iPadOS app with a shared landscape workbench. Qualify local execution and device permissions on both form factors before TestFlight distribution.
 

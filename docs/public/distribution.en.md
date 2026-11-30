@@ -2,7 +2,7 @@
 
 [简体中文](distribution.zh-CN.md)
 
-Fluorine 0.0.6 is in development. Its distribution path is a fresh installation with a new application identity, `dev.aimanity.workspace`. When it ships, install the Fluorine client for your platform, pick a language, then configure your model in the workbench. You can begin with zero devices.
+Fluorine 0.0.6 is available. The 0.0.7 candidate uses the same application identifier, `dev.aimanity.workspace`. When it ships, quit 0.0.6, sign in to the private repository and download the installer for your platform. Install under the same operating-system account and keep the workspace directory. On macOS, rename the closed AImanity.app to mabee.app in Finder, then replace it with the app from the new DMG. A fresh installation opens the language selector and supports a workspace with zero devices.
 
 ## The local workspace
 

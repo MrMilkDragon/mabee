@@ -27,7 +27,7 @@ Keep the Fluorine virtual-device line, its hotfix work and published installers 
 - Insert and read back literal text in writable macOS editors, including while the Pinyin input method has a pending composition.
 - Read desktop frames directly from the capture buffer for JPEG encoding. On an Apple Silicon Mac, median capture-to-receipt time fell from 464 to 441 ms for local control and from 464 to 443 ms through a local pairing.
 - Browse paired device files in the workspace. On Windows and macOS, desktop owners can also share visible notifications.
-- Install Fluorine as a new client. The [release page](https://github.com/MrMilkDragon/mabee/releases/tag/v0.0.6) lists signed installers and the platform checks completed for each one. Android phones and tablets share one landscape APK. The universal iPhone and iPad client is scheduled for 0.0.7.
+- Install Fluorine as a new client. The [release page](https://github.com/MrMilkDragon/mabee/releases/tag/v0.0.6) lists signed installers and the platform checks completed for each one. Android phones and tablets share one landscape APK. The universal iPhone and iPad client is tracked on the roadmap.
 
 ## 0.0.5 Europium
 

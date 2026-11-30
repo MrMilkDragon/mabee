@@ -116,9 +116,9 @@ impl Workspace {
                 if let Some(token) = &session {
                     sessions.insert(device.id.clone(), token.clone());
                 }
-                let previous = last
-                    .remove(&device.id)
-                    .filter(|_| !send_all && already_sent);
+                let previous = last.remove(&device.id).filter(|previous| {
+                    !send_all && already_sent && previous.status != "unavailable"
+                });
                 (i, device, session, previous)
             })
             .collect::<Vec<_>>();

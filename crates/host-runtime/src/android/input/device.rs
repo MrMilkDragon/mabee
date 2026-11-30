@@ -81,7 +81,12 @@ impl Device for Adb {
 
 fn check_install_receipt(receipt: &[u8]) -> Result<()> {
     let message = String::from_utf8_lossy(receipt);
-    if message.trim() == "Success" {
+    if message
+        .trim()
+        .lines()
+        .next_back()
+        .is_some_and(|line| line.trim() == "Success")
+    {
         return Ok(());
     }
     let failure = message
@@ -102,6 +107,7 @@ fn check_install_receipt(receipt: &[u8]) -> Result<()> {
 #[test]
 fn distinguishes_package_rejection_from_a_missing_receipt() {
     assert!(check_install_receipt(b"Success\n").is_ok());
+    assert!(check_install_receipt(b"Performing streamed install\nSuccess\n").is_ok());
     assert_eq!(
         check_install_receipt(b"Failure [INSTALL_FAILED_INSUFFICIENT_STORAGE]")
             .unwrap_err()
