@@ -19,7 +19,7 @@ pub(crate) mod macos;
 #[path = "update_install/windows.rs"]
 mod windows;
 
-const REPOSITORY: &str = "MrMilkDragon/AImanity";
+const REPOSITORY: &str = "MrMilkDragon/mabee";
 const MAX_MANIFEST: usize = 16 * 1024;
 const MAX_INSTALLER: u64 = 2 * 1024 * 1024 * 1024;
 pub(crate) type Result<T> = std::result::Result<T, Box<dyn Error + Send + Sync>>;
@@ -42,7 +42,7 @@ impl Platform {
             Self::Rpm => "linux-x86_64.rpm",
             Self::Android => "android-universal.apk",
         };
-        format!("AImanity-{version}-{suffix}")
+        format!("mabee-{version}-{suffix}")
     }
 
     fn artifact(self, manifest: Manifest) -> Option<Artifact> {
@@ -154,7 +154,7 @@ fn verify_manifest(
 
 fn client() -> Result<Client> {
     Ok(Client::builder()
-        .user_agent(concat!("AImanity/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("mabee/", env!("CARGO_PKG_VERSION")))
         .https_only(true)
         .connect_timeout(Duration::from_secs(12))
         .read_timeout(Duration::from_secs(60))

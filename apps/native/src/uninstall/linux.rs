@@ -42,7 +42,7 @@ fn uninstall() -> Result<(), String> {
         ("/usr/bin/rpm", "-e")
     } else {
         return Err(
-            "The running application does not belong to the installed AImanity package.".into(),
+            "The running application does not belong to the installed mabee package.".into(),
         );
     };
     let status = Command::new("/usr/bin/pkexec")
@@ -66,7 +66,7 @@ pub fn run(args: &[OsString]) -> Option<i32> {
         Ok(()) => 0,
         Err(error) => {
             rfd::MessageDialog::new()
-                .set_title("AImanity")
+                .set_title("mabee")
                 .set_description(&error)
                 .show();
             eprintln!("{error}");

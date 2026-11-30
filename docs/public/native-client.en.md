@@ -41,4 +41,4 @@ The client uses Rust, Iced and wgpu. The workspace stores state in embedded redb
 cargo build --release --locked --manifest-path apps/native/Cargo.toml
 ```
 
-[Runtime bundle layout](runtime-bundles.md) · [Platform packages](release-status.md) · [0.0.5 native client guide](https://github.com/MrMilkDragon/AImanity/blob/v0.0.5/docs/public/native-client.en.md)
+[Runtime bundle layout](runtime-bundles.md) · [Platform packages](release-status.md) · [0.0.5 native client guide](https://github.com/MrMilkDragon/mabee/blob/v0.0.5/docs/public/native-client.en.md)

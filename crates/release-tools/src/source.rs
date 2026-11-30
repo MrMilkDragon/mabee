@@ -25,7 +25,7 @@ const DIRECTORIES: &[&str] = &[
 ];
 const ROOT_FILES: &[&str] = &[
     ".cargo/config.toml",
-    "ai-phone",
+    "mabee",
     "README.md",
     "README.en.md",
     "Cargo.toml",
@@ -590,7 +590,7 @@ fn package(
 ) -> Result<PathBuf> {
     verify(root, entries, records, false)?;
     let manifest = manifest(root, records, false)?;
-    let prefix = format!("ai-phone-{}", manifest.version.as_str().unwrap_or("null"));
+    let prefix = format!("mabee-{}", manifest.version.as_str().unwrap_or("null"));
     fs::create_dir_all(destination)?;
     let archive = destination.join(format!("{prefix}-source.tar.gz"));
     let index = manifest_bytes(&manifest)?;
@@ -696,7 +696,7 @@ fn export(
             &[
                 "commit".into(),
                 "-m".into(),
-                "Initial AI Phone source snapshot".into(),
+                "Initial mabee source snapshot".into(),
             ],
         )?;
     }

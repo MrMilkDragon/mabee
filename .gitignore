@@ -77,3 +77,6 @@ GEMINI.md
 /scripts/verify-*.ts
 
 .playwright-cli/
+
+/官网/
+/宣传片/

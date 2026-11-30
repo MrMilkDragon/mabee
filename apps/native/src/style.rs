@@ -108,7 +108,7 @@ pub fn theme() -> Theme {
     THEME
         .get_or_init(|| {
             Theme::custom(
-                "AImanity",
+                "mabee",
                 Palette {
                     background: BACKGROUND,
                     text: FOREGROUND,

@@ -167,8 +167,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "aimanity-native"
-version = "0.0.6+fix.1"
+name = "mabee-native"
+version = "1.0.0"
 dependencies = [
  "ai-phone-adb",
  "ai-phone-api",

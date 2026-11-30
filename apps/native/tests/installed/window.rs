@@ -127,7 +127,7 @@ impl Client {
     pub async fn capture_workbench(&self, name: &str) -> Result<()> {
         let result = timeout(Duration::from_secs(60), async {
             loop {
-                if self.window.title()? == "AImanity" {
+                if self.window.title()? == "mabee" {
                     let (frame, _, _) = self.pixels()?;
                     let (w, h) = frame.dimensions();
                     let composer_visible = w > h

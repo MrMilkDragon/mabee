@@ -127,7 +127,7 @@ impl Pipeline {
 impl shader::Pipeline for Pipeline {
     fn new(device: &wgpu::Device, _: &wgpu::Queue, format: wgpu::TextureFormat) -> Self {
         let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
-            label: Some("AImanity glass"),
+            label: Some("mabee glass"),
             source: wgpu::ShaderSource::Wgsl(include_str!("scene.wgsl").into()),
         });
         let uniform = device.create_buffer(&wgpu::BufferDescriptor {

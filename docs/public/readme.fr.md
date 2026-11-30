@@ -1,10 +1,10 @@
-# AImanity 0.0.6 Fluorine
+# mabee 0.0.6 Fluorine
 
 [English](../../README.md) · [Toutes les langues](../../README.md) · Apache-2.0
 
 ## Téléchargements et état
 
-[Télécharger 0.0.6 Fluorine](https://github.com/MrMilkDragon/AImanity/releases/tag/v0.0.6) · [Installations vérifiées et matériel testé](release-status.md)
+[Télécharger 0.0.6 Fluorine](https://github.com/MrMilkDragon/mabee/releases/tag/v0.0.6) · [Installations vérifiées et matériel testé](release-status.md)
 
 Installez la version 0.0.6 dans un nouvel espace de travail. Il s’ouvre sans appareil. Créez des invités Android ou Linux à la demande, associez une machine distante ou autorisez une tâche à utiliser le bureau de l’hôte.
 

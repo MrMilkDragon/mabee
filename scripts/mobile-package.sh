@@ -36,7 +36,7 @@ fi
 
 package=dev.aimanity.workspace
 version=$(jq -er '.version' "$repo/config/release-policy.json")
-filename="AImanity-$version-android-universal.apk"
+filename="mabee-$version-android-universal.apk"
 manifest_args=()
 case "$SIGNING" in
   release)
@@ -48,20 +48,20 @@ case "$SIGNING" in
     ;;
   preview)
     package=dev.aimanity.workspace.preview
-    filename=AImanity-workbench-preview.apk
+    filename=mabee-workbench-preview.apk
     manifest_args=(--rename-manifest-package "$package" --version-name "$version-preview" --replace-version)
     APK_SIGN_PASS=$(openssl rand -hex 24)
     export APK_SIGN_PASS
     keytool -genkeypair -keystore "$work/identity.p12" -storetype PKCS12 \
       -storepass:env APK_SIGN_PASS -keypass:env APK_SIGN_PASS -alias aimanity \
-      -dname 'CN=AImanity Android Preview' -keyalg RSA -keysize 3072 -validity 365
+      -dname 'CN=mabee Android Preview' -keyalg RSA -keysize 3072 -validity 365
     ;;
   *) echo "Unknown signing mode $SIGNING" >&2; exit 1 ;;
 esac
 
 test -s classes.dex
 for abi in arm64-v8a x86_64; do
-  test -s "lib/$abi/libaimanity_native.so"
+  test -s "lib/$abi/libmabee_native.so"
   test -s "lib/$abi/libaimanity_host.so"
   test -s "lib/$abi/libaimanity_proxy.so"
 done

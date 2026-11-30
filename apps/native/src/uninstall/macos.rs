@@ -9,7 +9,7 @@ use std::{
 };
 
 const HELPER: &str = "--uninstall-macos";
-const ERROR_TITLE: &str = "AImanity uninstall failed";
+const ERROR_TITLE: &str = "mabee uninstall failed";
 
 impl Plan {
     pub fn launch(self) -> Result<(), String> {
@@ -27,11 +27,11 @@ impl Plan {
 
 fn application() -> Result<PathBuf, String> {
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
-    let bundle = exe.ancestors().nth(3).ok_or("Install AImanity first.")?;
+    let bundle = exe.ancestors().nth(3).ok_or("Install mabee first.")?;
     if bundle.extension().is_none_or(|ext| ext != "app")
         || !exe.starts_with(bundle.join("Contents/MacOS"))
     {
-        return Err("Install AImanity first.".into());
+        return Err("Install mabee first.".into());
     }
     let info = Command::new("/usr/bin/plutil")
         .args(["-extract", "CFBundleIdentifier", "raw", "-o", "-"])
@@ -47,7 +47,7 @@ fn wait_for_parent(pid: u32) -> Result<(), String> {
     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(120);
     while unsafe { libc::getppid() } as u32 == pid {
         if std::time::Instant::now() >= deadline {
-            return Err("AImanity did not quit.".into());
+            return Err("mabee did not quit.".into());
         }
         std::thread::sleep(std::time::Duration::from_millis(100));
     }
@@ -57,9 +57,9 @@ fn user_home() -> Result<PathBuf, String> {
     let user = std::env::var_os("HOME")
         .map(PathBuf::from)
         .filter(|path| path.is_absolute())
-        .ok_or("AImanity cannot locate its user profile.")?;
+        .ok_or("mabee cannot locate its user profile.")?;
     if deployment::data_home()? != profile(&user).join("host") {
-        return Err("Uninstall requires the standard AImanity data directory.".into());
+        return Err("Uninstall requires the standard mabee data directory.".into());
     }
     Ok(user)
 }
@@ -71,8 +71,8 @@ fn profile(user: &Path) -> PathBuf {
 pub(super) fn plan() -> Result<Plan, String> {
     user_home()?;
     let bundle = application()?;
-    let parent = bundle.parent().ok_or("AImanity is not installed.")?;
-    tempfile::tempdir_in(parent).map_err(|_| "AImanity cannot be removed from this folder.")?;
+    let parent = bundle.parent().ok_or("mabee is not installed.")?;
+    tempfile::tempdir_in(parent).map_err(|_| "mabee cannot be removed from this folder.")?;
     Ok(Plan {
         program: std::env::current_exe().map_err(|error| error.to_string())?,
     })
@@ -83,8 +83,8 @@ fn preserve_backups(data: &Path) -> io::Result<()> {
     match fs::symlink_metadata(&backups) {
         Ok(metadata) if metadata.is_dir() && fs::read_dir(&backups)?.next().is_some() => {
             let destination = tempfile::Builder::new()
-                .prefix("AImanity Backups ")
-                .tempdir_in(data.parent().expect("AImanity profile parent"))?;
+                .prefix("mabee Backups ")
+                .tempdir_in(data.parent().expect("mabee profile parent"))?;
             fs::rename(&backups, destination.path().join("backups"))?;
             let _ = destination.keep();
             Ok(())
@@ -108,7 +108,7 @@ fn uninstall(user: &Path, bundle: &Path) -> Result<(), String> {
     let library = user.join("Library");
     let data = profile(user);
     if fs::symlink_metadata(&data).is_ok_and(|metadata| metadata.is_symlink()) {
-        return Err("AImanity data directory is a symbolic link.".into());
+        return Err("mabee data directory is a symbolic link.".into());
     }
     tokio::runtime::Builder::new_current_thread()
         .enable_all()
@@ -147,7 +147,7 @@ pub fn run(args: &[OsString]) -> Option<i32> {
         let pid = pid
             .to_str()
             .and_then(|pid| pid.parse().ok())
-            .ok_or("Invalid AImanity process.")?;
+            .ok_or("Invalid mabee process.")?;
         let bundle = application()?;
         wait_for_parent(pid)?;
         uninstall(&user_home()?, &bundle)
@@ -193,7 +193,7 @@ mod tests {
                 path.file_name()
                     .unwrap()
                     .as_encoded_bytes()
-                    .starts_with(b"AImanity Backups ")
+                    .starts_with(b"mabee Backups ")
             })
             .unwrap();
         assert_eq!(

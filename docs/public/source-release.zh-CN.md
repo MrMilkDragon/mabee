@@ -11,7 +11,7 @@ Rust 客户端、模型适配器和嵌入式工作区位于 `apps/native` 和 `c
 在仓库中启动 Rust 客户端。开发对话和存储功能时可使用零设备工作区。
 
 ```sh
-cargo run --locked --manifest-path apps/native/Cargo.toml --bin aimanity-native
+cargo run --locked --manifest-path apps/native/Cargo.toml --bin mabee-native
 ```
 
 在 Agent 设置中保存模型服务地址，选择当前 Agent。

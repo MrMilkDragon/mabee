@@ -25,7 +25,7 @@ pub(super) fn assemble(
     let parent = installer.parent().ok_or("Installer directory missing")?;
     let workspace = tempfile::tempdir_in(parent)?;
     let contents = workspace.path().join("contents");
-    let application = contents.join("AImanity.app");
+    let application = contents.join("mabee.app");
     let app = application.join("Contents");
     let program = app.join("MacOS").join(executable);
     let resources = app.join("Resources");
@@ -52,14 +52,14 @@ pub(super) fn assemble(
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>{bundle_id}</string>
-<key>CFBundleName</key><string>AImanity</string>
-<key>CFBundleDisplayName</key><string>AImanity</string>
+<key>CFBundleName</key><string>mabee</string>
+<key>CFBundleDisplayName</key><string>mabee</string>
 <key>CFBundleExecutable</key><string>{executable}</string>
 <key>CFBundleIconFile</key><string>icon.icns</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleVersion</key><string>{major}.{minor}.{build}</string>
 <key>CFBundleShortVersionString</key><string>{major}.{minor}.{patch}</string>
-<key>AImanityRelease</key><string>{version}</string>
+<key>mabeeRelease</key><string>{version}</string>
 <key>LSMinimumSystemVersion</key><string>{minimum}</string>
 <key>NSMicrophoneUsageDescription</key><string>Use the microphone for Copilot or send your voice to the virtual device you select.</string>
 <key>NSHighResolutionCapable</key><true/>
@@ -112,7 +112,7 @@ pub(super) fn assemble(
             .arg(contents)
             .args([
                 "-volname",
-                "AImanity",
+                "mabee",
                 "-format",
                 "UDZO",
                 "-imagekey",
@@ -174,7 +174,7 @@ pub(super) fn assemble(
                 .arg(&mount)
                 .arg(&image),
         )?;
-        let verified = verify(&mount.join("AImanity.app"));
+        let verified = verify(&mount.join("mabee.app"));
         let detached = execute(Command::new("hdiutil").arg("detach").arg(mount));
         verified?;
         detached?;
@@ -266,7 +266,7 @@ pub(super) fn assemble(
                         "-days",
                         "30",
                         "-subj",
-                        "/CN=AImanity Temporary Signing",
+                        "/CN=mabee Temporary Signing",
                         "-addext",
                         "basicConstraints=critical,CA:FALSE",
                         "-addext",
@@ -285,7 +285,7 @@ pub(super) fn assemble(
                     .arg(&cert)
                     .arg("-key")
                     .arg(&key)
-                    .args(["-h", "sha256", "-n", "AImanity", "-in"])
+                    .args(["-h", "sha256", "-n", "mabee", "-in"])
                     .arg(installer)
                     .arg("-out")
                     .arg(&signed),

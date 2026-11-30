@@ -47,4 +47,4 @@ Host sleep/reboot, power-loss recovery and prolonged multi-device operation have
 
 安装阶段依次展开离线资源、启动 Android 和 Linux、注册输入与服务，再从两台设备读取状态。重开客户端会复用已完成的资源，继续未完成的阶段。安装和恢复使用同一个本地配置与设备盘。
 
-源码部署可再次运行 `./ai-phone install --resources /path/to/host`。`stop` 会停止当前安装管理的进程并保留持久状态。
+源码部署可再次运行 `./mabee install --resources /path/to/host`。`stop` 会停止当前安装管理的进程并保留持久状态。

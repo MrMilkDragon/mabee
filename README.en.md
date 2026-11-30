@@ -1,4 +1,9 @@
-# AImanity
+# mabee
+
+**1.0.0 Hydrogen · in development**
+
+mabee is the virtual-device workspace. The Fluorine release and its hotfix development history are preserved here. [Developer handoff and acceptance criteria](docs/public/development.zh-CN.md) · [Original 0.0.6 installers](https://github.com/MrMilkDragon/mabee/releases/tag/v0.0.6)
+
 
 English · [简体中文](README.md#简体中文) · [繁體中文](docs/public/readme.zh-TW.md) · [日本語](docs/public/readme.ja.md) · [한국어](docs/public/readme.ko.md) · [Deutsch](docs/public/readme.de.md) · [Français](docs/public/readme.fr.md) · [Español](docs/public/readme.es.md) · [Русский](docs/public/readme.ru.md) · [العربية](docs/public/readme.ar.md)
 
@@ -6,7 +11,7 @@ An agent that listens while it works, explores on its own, and learns from using
 
 ## Downloads
 
-[Download 0.0.6 Fluorine](https://github.com/MrMilkDragon/AImanity/releases/tag/v0.0.6) · [Platform acceptance and hardware coverage](docs/public/release-status.md)
+[Download 0.0.6 Fluorine](https://github.com/MrMilkDragon/mabee/releases/tag/v0.0.6) · [Platform acceptance and hardware coverage](docs/public/release-status.md)
 
 [Installation guide](docs/public/release-status.md) · [Uninstall](docs/public/release-status.md#uninstall)
 
@@ -36,7 +41,7 @@ Fluorine starts with zero devices. Add Android or Linux guests, pair a remote co
 
 Agents plan from current device observations and record their actions and results. Cargo builds the project. Device disks, accounts and attachments stay in the local installation.
 
-[Architecture](docs/public/architecture.en.md) · [Documentation](docs/public/index.md) · [Contributing](CONTRIBUTING.md) · [Report an issue](https://github.com/MrMilkDragon/AImanity/issues/new/choose)
+[Architecture](docs/public/architecture.en.md) · [Documentation](docs/public/index.md) · [Contributing](CONTRIBUTING.md) · [Report an issue](https://github.com/MrMilkDragon/mabee/issues/new/choose)
 
 ## Roadmap
 

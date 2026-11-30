@@ -35,7 +35,7 @@ jobs:
           $PSNativeCommandUseErrorActionPreference = $true
           rustup toolchain install 1.96.0 --profile minimal
           $version = (Get-Content -Raw config/release-policy.json | ConvertFrom-Json).version
-          $installer = Join-Path $env:RUNNER_TEMP "factory/AImanity-$version-windows-x64-setup.exe"
+          $installer = Join-Path $env:RUNNER_TEMP "factory/mabee-$version-windows-x64-setup.exe"
           $dest = Join-Path $env:RUNNER_TEMP 'guest-inputs'
           $commit = (Get-Content -Raw "$installer.manifest.json" | ConvertFrom-Json).source_commit
           if ($commit -ne $env:GITHUB_SHA) { throw 'The Windows guest inputs belong to a different commit.' }

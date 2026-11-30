@@ -38,7 +38,7 @@ fn artifact(
     suffix: &str,
     from_stdin: bool,
 ) -> Result<Artifact> {
-    let filename = format!("AImanity-{version}-{suffix}");
+    let filename = format!("mabee-{version}-{suffix}");
     if file.file_name().and_then(|name| name.to_str()) != Some(filename.as_str()) {
         return Err("Wrong installer filename".into());
     }
@@ -156,7 +156,7 @@ pub(super) fn sign(arguments: &[OsString]) -> Result<()> {
         .parent()
         .ok_or("Missing installer directory")?;
     let digest = |suffix: &str| -> Result<Artifact> {
-        let mut file = File::open(directory.join(format!("AImanity-{version}-{suffix}")))?;
+        let mut file = File::open(directory.join(format!("mabee-{version}-{suffix}")))?;
         let mut hash = Sha512::new();
         let size = io::copy(&mut file, &mut hash)?;
         if size == 0 {

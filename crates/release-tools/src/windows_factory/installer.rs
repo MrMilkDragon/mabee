@@ -139,7 +139,7 @@ pub(super) fn build(
     let version = policy["version"]
         .as_str()
         .ok_or("Missing release version")?;
-    let artifact = format!("AImanity-{version}-windows-x64-setup.exe");
+    let artifact = format!("mabee-{version}-windows-x64-setup.exe");
     let dist = root.join("dist");
     let path = dist.join(format!("{artifact}.manifest.json"));
     if manifest["signing"] != signature

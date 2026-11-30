@@ -79,7 +79,7 @@ ln -snf /run/systemd/resolve/stub-resolv.conf "$root/etc/resolv.conf"
 install_units="$root/etc/systemd/system"
 cat > "$install_units/aimanity-avf-relay.service" <<'UNIT'
 [Unit]
-Description=AImanity Android AVF transport
+Description=mabee Android AVF transport
 After=systemd-modules-load.service local-fs.target
 
 [Service]
@@ -92,7 +92,7 @@ WantedBy=multi-user.target
 UNIT
 cat > "$install_units/aimanity-avf-backend.service" <<'UNIT'
 [Unit]
-Description=AImanity workbench guest services
+Description=mabee workbench guest services
 After=local-fs.target aimanity-avf-relay.service network.target
 Requires=aimanity-avf-relay.service
 
@@ -129,7 +129,7 @@ xz -3 -T2 -c "$seed" > "$out/rootfs.img.xz"
 xz -3 -T2 "$out/Image"
 cat > "$out/avf.json" <<'CONFIG'
 {
-  "name": "AImanity Linux",
+  "name": "mabee Linux",
   "kernel": "Image",
   "initrd": "initrd.img",
   "params": "console=hvc0 root=/dev/vda rootwait rw init=/sbin/init",

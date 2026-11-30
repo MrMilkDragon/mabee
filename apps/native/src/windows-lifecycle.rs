@@ -106,7 +106,7 @@ pub(super) fn remove() -> Result<(), String> {
         fs::symlink_metadata(path)
             .is_ok_and(|info| info.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0)
     }) {
-        return Err("AImanity’s device folder is a Windows reparse point.".into());
+        return Err("mabee’s device folder is a Windows reparse point.".into());
     }
     stop_host(&host)?;
     for folder in [local, roaming] {

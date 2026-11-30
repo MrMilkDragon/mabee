@@ -6,7 +6,7 @@ Open **Workbench proxy**, enter a Clash-compatible YAML subscription URL and sel
 
 The client keeps the subscription in the local workspace. Device pairing uses its own SSH connection. Hosts and paired computers keep their system network settings.
 
-[Connect a local or remote desktop](native-client.en.md) · [Europium 0.0.5 network setup](https://github.com/MrMilkDragon/AImanity/blob/v0.0.5/docs/public/network.md)
+[Connect a local or remote desktop](native-client.en.md) · [Europium 0.0.5 network setup](https://github.com/MrMilkDragon/mabee/blob/v0.0.5/docs/public/network.md)
 
 ## 中文
 
@@ -14,4 +14,4 @@ The client keeps the subscription in the local workspace. Device pairing uses it
 
 订阅保存在本地工作区。配对设备经独立 SSH 连接，宿主机和远程电脑沿用各自的系统网络设置。
 
-[操作本机或远程电脑](native-client.zh-CN.md) · [Europium 0.0.5 网络设置](https://github.com/MrMilkDragon/AImanity/blob/v0.0.5/docs/public/network.md)
+[操作本机或远程电脑](native-client.zh-CN.md) · [Europium 0.0.5 网络设置](https://github.com/MrMilkDragon/mabee/blob/v0.0.5/docs/public/network.md)

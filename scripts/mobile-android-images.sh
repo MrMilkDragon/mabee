@@ -36,7 +36,7 @@ truncate -s 64M "$guest/metadata.img"
 # AVF assembles the GPT from these labels. The guest-private writable
 # partitions are seeded once, so Android keeps its data across restarts.
 jq -n --arg params "$params bootconfig console=hvc0" '{
-  name:"AImanity Android", kernel:"Image", initrd:"initrd.img", $params,
+  name:"mabee Android", kernel:"Image", initrd:"initrd.img", $params,
   console_input_device:"hvc0", protected:false, memory_mib:4096, cpu_topology:"match_host", platform_version:"~1.0",
   disks:[
     {writable:false, partitions:(

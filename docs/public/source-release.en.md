@@ -11,7 +11,7 @@ Original code uses [Apache-2.0](../../LICENSE). Dependencies, assets and guest a
 Run the Rust client from the repository. Device runtimes are optional when developing chat or storage.
 
 ```sh
-cargo run --locked --manifest-path apps/native/Cargo.toml --bin aimanity-native
+cargo run --locked --manifest-path apps/native/Cargo.toml --bin mabee-native
 ```
 
 In Agent settings, save your model endpoint and select the active Agent.

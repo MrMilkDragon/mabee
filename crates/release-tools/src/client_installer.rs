@@ -120,9 +120,9 @@ fn build_binary(root: &Path, triple: &str) -> Result<PathBuf> {
         .join(triple)
         .join("release")
         .join(if cfg!(windows) {
-            "aimanity-native.exe"
+            "mabee-native.exe"
         } else {
-            "aimanity-native"
+            "mabee-native"
         }))
 }
 
@@ -234,7 +234,7 @@ pub(super) fn run(args: &[OsString]) -> Result<Value> {
         .ok_or("Missing release version")?;
     let dist = root.join("dist");
     fs::create_dir_all(&dist)?;
-    let installer = dist.join(format!("AImanity-{version}-{suffix}"));
+    let installer = dist.join(format!("mabee-{version}-{suffix}"));
     notices::write(&root, triple, &root.join(resources::NOTICES))?;
     let binary = build_binary(&root, triple)?;
     let (signature, payload) =

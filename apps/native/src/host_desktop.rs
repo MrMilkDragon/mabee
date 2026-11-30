@@ -522,9 +522,9 @@ pub fn permission() -> Result<()> {
         fn CGRequestScreenCaptureAccess() -> bool;
     }
     if !unsafe { CGPreflightScreenCaptureAccess() || CGRequestScreenCaptureAccess() } {
-        return Err("请在系统设置中允许 AImanity 录制屏幕后重试".into());
+        return Err("请在系统设置中允许 mabee 录制屏幕后重试".into());
     }
-    Enigo::new(&Settings::default()).map_err(|_| "请在系统设置中允许 AImanity 使用辅助功能")?;
+    Enigo::new(&Settings::default()).map_err(|_| "请在系统设置中允许 mabee 使用辅助功能")?;
     Ok(())
 }
 

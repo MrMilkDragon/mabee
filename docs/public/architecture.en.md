@@ -16,4 +16,4 @@ Submitting a message commits the user message, assistant reply slot and job toge
 
 The development build runs shared chat, local files, knowledge search and model selection. Virtual and paired device execution, proactive modes and parallel task handoffs are being ported to this workspace.
 
-[Workspace files and installation](distribution.en.md) · [Back up a workspace](backup-restore.en.md) · [Europium architecture](https://github.com/MrMilkDragon/AImanity/blob/v0.0.5/docs/public/architecture.en.md)
+[Workspace files and installation](distribution.en.md) · [Back up a workspace](backup-restore.en.md) · [Europium architecture](https://github.com/MrMilkDragon/mabee/blob/v0.0.5/docs/public/architecture.en.md)

@@ -108,7 +108,7 @@ pub fn mobile_dex(args: &[OsString]) -> Result<()> {
             ],
         },
     ];
-    Ok(fs::write(output, emit_for(&classes, "aimanity_native"))?)
+    Ok(fs::write(output, emit_for(&classes, "mabee_native"))?)
 }
 
 pub fn select(files: Vec<String>) -> Vec<String> {

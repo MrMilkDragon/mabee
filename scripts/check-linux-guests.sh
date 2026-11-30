@@ -54,7 +54,7 @@ click_word() { word "$1"; xdotool mousemove --window "$window" "$x" "$y" sleep 0
 qemu_pids() { ps -u "$(id -u)" -o pid=,comm= | awk '$2 ~ /qemu-system-x86/ {print $1}'; }
 capture_workbench() {
     local output=$1 w h ink
-    window=$(timeout 60 xdotool search --sync --onlyvisible --pid "$app" --name '^AImanity$' | head -1)
+    window=$(timeout 60 xdotool search --sync --onlyvisible --pid "$app" --name '^mabee$' | head -1)
     for _ in {1..100}; do
         import -window "$window" "$work/current.png"
         read -r w h < <(identify -format '%w %h\n' "$work/current.png")

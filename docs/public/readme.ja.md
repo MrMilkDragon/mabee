@@ -1,10 +1,10 @@
-# AImanity 0.0.6 Fluorine
+# mabee 0.0.6 Fluorine
 
 [English](../../README.md) · [言語一覧](../../README.md) · Apache-2.0
 
 ## ダウンロードと現状
 
-[0.0.6 Fluorine をダウンロード](https://github.com/MrMilkDragon/AImanity/releases/tag/v0.0.6) · [インストール検証と実機の確認状況](release-status.md)
+[0.0.6 Fluorine をダウンロード](https://github.com/MrMilkDragon/mabee/releases/tag/v0.0.6) · [インストール検証と実機の確認状況](release-status.md)
 
 0.0.6 は新規インストールします。初回はデバイスがない状態で起動します。必要に応じて Android や Linux のゲストを作成し、リモート端末をペアリングできます。ホストのデスクトップはタスクごとにアクセスを許可します。
 

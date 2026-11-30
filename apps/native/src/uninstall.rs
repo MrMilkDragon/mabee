@@ -27,17 +27,17 @@ pub async fn prepare(locale: crate::locale::Locale) -> Result<Option<Plan>, Stri
         .await
         .map_err(|e| e.to_string())??;
     let response = rfd::AsyncMessageDialog::new()
-        .set_title(locale.tr("卸载 AImanity"))
+        .set_title(locale.tr("卸载 mabee"))
         .set_description(locale.tr("此工作区的虚拟设备、聊天、工作文件和设置将永久删除。"))
         .set_level(rfd::MessageLevel::Error)
         .set_buttons(rfd::MessageButtons::OkCancelCustom(
             locale.tr("取消").into(),
-            locale.tr("卸载 AImanity").into(),
+            locale.tr("卸载 mabee").into(),
         ))
         .show()
         .await;
     Ok(
-        matches!(response, rfd::MessageDialogResult::Custom(choice) if choice == locale.tr("卸载 AImanity"))
+        matches!(response, rfd::MessageDialogResult::Custom(choice) if choice == locale.tr("卸载 mabee"))
             .then_some(plan),
     )
 }

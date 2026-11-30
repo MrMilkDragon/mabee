@@ -441,7 +441,7 @@ impl Workspace {
             let text = if reply.system_notice.is_empty() {
                 reply.text
             } else {
-                "The task stopped. Check AImanity for details.".into()
+                "The task stopped. Check mabee for details.".into()
             };
             if text.is_empty() {
                 continue;

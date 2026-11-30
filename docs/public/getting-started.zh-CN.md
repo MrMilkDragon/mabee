@@ -2,7 +2,7 @@
 
 [English](getting-started.en.md)
 
-0.0.6 Fluorine 正在开发，首次安装使用全新配置。已安装 0.0.5 的用户可查阅 [Europium 指南](https://github.com/MrMilkDragon/AImanity/blob/v0.0.5/docs/public/getting-started.zh-CN.md)。
+0.0.6 Fluorine 正在开发，首次安装使用全新配置。已安装 0.0.5 的用户可查阅 [Europium 指南](https://github.com/MrMilkDragon/mabee/blob/v0.0.5/docs/public/getting-started.zh-CN.md)。
 
 1. 打开新客户端，选择语言，进入工作台。
 2. 在 Agent 设置中选择服务商和协议，填写服务地址、模型名及所需密钥。测试连接后保存。

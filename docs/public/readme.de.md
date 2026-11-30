@@ -1,10 +1,10 @@
-# AImanity 0.0.6 Fluorine
+# mabee 0.0.6 Fluorine
 
 [English](../../README.md) · [Alle Sprachen](../../README.md) · Apache-2.0
 
 ## Downloads und Stand
 
-[0.0.6 Fluorine herunterladen](https://github.com/MrMilkDragon/AImanity/releases/tag/v0.0.6) · [Installationsprüfung und getestete Hardware](release-status.md)
+[0.0.6 Fluorine herunterladen](https://github.com/MrMilkDragon/mabee/releases/tag/v0.0.6) · [Installationsprüfung und getestete Hardware](release-status.md)
 
 Installiere 0.0.6 neu. Der Arbeitsbereich startet ohne Geräte. Erstelle bei Bedarf Android- oder Linux-Gäste, kopple ein entferntes Gerät oder erteile einem einzelnen Auftrag Zugriff auf den Host-Desktop.
 

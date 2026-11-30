@@ -41,4 +41,4 @@ ssh -N -L 127.0.0.1:17869:127.0.0.1:17863 my-workspace
 cargo build --release --locked --manifest-path apps/native/Cargo.toml
 ```
 
-[运行包结构](runtime-bundles.md) · [平台安装包](release-status.md) · [0.0.5 原生客户端指南](https://github.com/MrMilkDragon/AImanity/blob/v0.0.5/docs/public/native-client.zh-CN.md)
+[运行包结构](runtime-bundles.md) · [平台安装包](release-status.md) · [0.0.5 原生客户端指南](https://github.com/MrMilkDragon/mabee/blob/v0.0.5/docs/public/native-client.zh-CN.md)

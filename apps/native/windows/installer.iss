@@ -1,11 +1,11 @@
 [Setup]
 AppId=dev.aimanity.workspace
-AppName=AImanity
+AppName=mabee
 AppMutex=Local\dev.aimanity.workspace.running
 AppVersion={#AppVersion}
 VersionInfoVersion={#NumericVersion}
-DefaultDirName={autopf}\AImanity Workspace
-DefaultGroupName=AImanity Workspace
+DefaultDirName={autopf}\mabee Workspace
+DefaultGroupName=mabee Workspace
 ArchitecturesAllowed=x64os
 ArchitecturesInstallIn64BitMode=x64os
 SetupArchitecture=x64
@@ -37,10 +37,10 @@ Name: "arabic"; MessagesFile: "compiler:Languages\Arabic.isl"
 Source: "{#AppSource}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\AImanity"; Filename: "{app}\ai-phone-client.exe"; AppUserModelID: "dev.aimanity.workspace"
+Name: "{group}\mabee"; Filename: "{app}\ai-phone-client.exe"; AppUserModelID: "dev.aimanity.workspace"
 
 [Run]
-Filename: "{app}\ai-phone-client.exe"; Description: "{cm:LaunchProgram,AImanity}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\ai-phone-client.exe"; Description: "{cm:LaunchProgram,mabee}"; Flags: nowait postinstall skipifsilent
 
 [Messages]
 english.ConfirmUninstall=Remove %1 and delete its devices, chats and settings?
@@ -66,7 +66,7 @@ begin
       '--uninstall-windows-user-data', '', SW_HIDE, ewWaitUntilTerminated, ResultCode, Output) then
       RaiseException(SysErrorMessage(ResultCode));
     if ResultCode <> 0 then
-      RaiseException('AImanity (' + IntToStr(ResultCode) + ')' + #13#10 + StringJoin(#13#10, Output.StdOut));
-    Log('Removed AImanity local profile data.');
+      RaiseException('mabee (' + IntToStr(ResultCode) + ')' + #13#10 + StringJoin(#13#10, Output.StdOut));
+    Log('Removed mabee local profile data.');
   end;
 end;

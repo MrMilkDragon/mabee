@@ -14,7 +14,7 @@ use std::{
 };
 
 const HELPER: &str = "--install-macos-update";
-const BUNDLE: &str = "AImanity.app";
+const BUNDLE: &str = "mabee.app";
 const RENAME_SWAP: c_uint = 0x0000_0002;
 
 unsafe extern "C" {
@@ -26,7 +26,7 @@ unsafe extern "C" {
 struct BundleInfo {
     #[serde(rename = "CFBundleIdentifier")]
     identifier: String,
-    #[serde(rename = "AImanityRelease")]
+    #[serde(rename = "mabeeRelease")]
     version: String,
     #[serde(rename = "CFBundleExecutable")]
     executable: String,
@@ -37,13 +37,13 @@ fn installed_bundle() -> Result<PathBuf, String> {
     let bundle = executable
         .ancestors()
         .nth(3)
-        .ok_or("Install AImanity first.")?;
+        .ok_or("Install mabee first.")?;
     if bundle.extension().is_some_and(|ext| ext == "app")
         && executable.starts_with(bundle.join("Contents/MacOS"))
     {
         Ok(bundle.to_path_buf())
     } else {
-        Err("Install AImanity first.".into())
+        Err("Install mabee first.".into())
     }
 }
 
@@ -88,7 +88,7 @@ pub(super) fn launch(downloaded: &Path, version: &Version, identifier: &str) -> 
     DirBuilder::new()
         .mode(0o700)
         .create(&work)
-        .map_err(|error| format!("Cannot update AImanity in this folder. {error}"))?;
+        .map_err(|error| format!("Cannot update mabee in this folder. {error}"))?;
 
     if let Err(error) = Command::new(env::current_exe().map_err(|error| error.to_string())?)
         .arg(HELPER)
@@ -111,7 +111,7 @@ pub(crate) fn wait_for_parent(pid: u32) -> Result<(), String> {
     let deadline = Instant::now() + Duration::from_secs(120);
     while unsafe { getppid() } as u32 == pid {
         if Instant::now() >= deadline {
-            return Err("AImanity did not quit.".into());
+            return Err("mabee did not quit.".into());
         }
         thread::sleep(Duration::from_millis(100));
     }
@@ -187,7 +187,7 @@ fn reopen(bundle: &Path) -> Result<(), String> {
 fn restart_after_error(bundle: &Path, error: String) -> String {
     match reopen(bundle) {
         Ok(()) => error,
-        Err(restart) => format!("{error}\nCould not reopen AImanity. {restart}"),
+        Err(restart) => format!("{error}\nCould not reopen mabee. {restart}"),
     }
 }
 
@@ -269,7 +269,7 @@ pub(crate) fn run(args: &[OsString]) -> Option<i32> {
     Some(match result {
         Ok(()) => 0,
         Err(error) => {
-            alert("AImanity update failed", &error);
+            alert("mabee update failed", &error);
             1
         }
     })
@@ -295,7 +295,7 @@ mod tests {
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>{}</string>
 <key>CFBundleShortVersionString</key><string>0.0.6</string>
-<key>AImanityRelease</key><string>{version}</string>
+<key>mabeeRelease</key><string>{version}</string>
 <key>CFBundleExecutable</key><string>ai-phone-client</string>
 </dict></plist>"#,
                     crate::APP_ID

@@ -16,4 +16,4 @@
 
 当前开发版已接入共享对话、模型选择、知识和工作文件。虚拟与配对设备的实际操作、主动模式以及并行交接仍在迁移。
 
-[工作区目录与安装](distribution.zh-CN.md) · [工作区备份](backup-restore.zh-CN.md) · [Europium 架构](https://github.com/MrMilkDragon/AImanity/blob/v0.0.5/docs/public/architecture.zh-CN.md)
+[工作区目录与安装](distribution.zh-CN.md) · [工作区备份](backup-restore.zh-CN.md) · [Europium 架构](https://github.com/MrMilkDragon/mabee/blob/v0.0.5/docs/public/architecture.zh-CN.md)

@@ -2040,7 +2040,7 @@ impl App {
             let settings = settings
                 .push(space::horizontal())
                 .push(
-                    action("卸载 AImanity", Message::Uninstall)
+                    action("卸载 mabee", Message::Uninstall)
                         .padding(iced::Padding::ZERO.left(12)),
                 )
                 .spacing(14)
@@ -2654,7 +2654,7 @@ fn run_workbench(
     let program = iced::application(App::boot, App::update, App::view)
         .title(|app: &App| {
             if app.connection.is_some() {
-                "AImanity".into()
+                "mabee".into()
             } else {
                 String::new()
             }

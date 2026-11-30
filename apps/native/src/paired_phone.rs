@@ -225,7 +225,7 @@ impl Phone {
             ));
         }
         if committed.is_some_and(|id| !String::from_utf8_lossy(&output.stdout).contains(&id)) {
-            return Err("手机输入法未确认写入，请启用 AImanity 输入法并聚焦文本框".into());
+            return Err("手机输入法未确认写入，请启用 mabee 输入法并聚焦文本框".into());
         }
         Ok(HostDesktopReply::default())
     }

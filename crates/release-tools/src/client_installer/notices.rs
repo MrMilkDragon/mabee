@@ -97,7 +97,7 @@ pub(super) fn write(root: &Path, target: &str, destination: &Path) -> Result<()>
     let mut text = BufWriter::new(File::create(destination)?);
     writeln!(
         text,
-        "AImanity Iced workbench dependency notices\n\nLocked build graph for {target}, including build dependencies. Component licences remain independent."
+        "mabee Iced workbench dependency notices\n\nLocked build graph for {target}, including build dependencies. Component licences remain independent."
     )?;
     let separator = "=".repeat(72);
     for package in packages {

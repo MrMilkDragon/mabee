@@ -85,7 +85,7 @@ pub(crate) fn install_update(path: &std::path::Path) -> Result<()> {
     })?;
     if !can_install {
         open("android.settings.MANAGE_UNKNOWN_APP_SOURCES", "package:dev.aimanity.workspace")?;
-        return Err("Allow installs from AImanity, then select Install again.".into());
+        return Err("Allow installs from mabee, then select Install again.".into());
     }
     let name = path.file_name().and_then(|n|n.to_str()).ok_or("Missing APK filename")?;
     let apk_uri = with(|e,a| {

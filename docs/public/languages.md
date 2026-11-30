@@ -2,7 +2,7 @@
 
 Ten interface catalogs are available: English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Français, Español, Русский and العربية. Russian and Arabic cover the same 382 control keys as the other catalogs. Arabic uses right-to-left text; device coordinates and the perspective stage remain left-to-right.
 
-Choose a language in the native client's first setup, or in `./ai-phone configure`. In the workbench, the language glyph immediately left of Skills opens the language list on hover, click or Arrow Down. Escape closes it. Selection applies immediately and persists in the browser cookie.
+Choose a language in the native client's first setup, or in `./mabee configure`. In the workbench, the language glyph immediately left of Skills opens the language list on hover, click or Arrow Down. Escape closes it. Selection applies immediately and persists in the browser cookie.
 
 Resolution order is native-client choice → browser cookie → installation default → browser preference. The selection applies to the interface. Tools, notifications and some diagnostics retain their original language.
 

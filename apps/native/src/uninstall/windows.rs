@@ -10,7 +10,7 @@ pub(super) fn plan() -> Result<Plan, String> {
         .map_err(|e| e.to_string())?
         .with_file_name("unins000.exe");
     if !program.is_file() {
-        return Err("AImanity uninstaller is missing".into());
+        return Err("mabee uninstaller is missing".into());
     }
     Ok(Plan { program })
 }

@@ -1,9 +1,9 @@
 Name:           aimanity-workspace
 Version:        @VERSION@
 Release:        1
-Summary:        AImanity native Android and Linux workbench
+Summary:        mabee native Android and Linux workbench
 License:        Apache-2.0
-URL:            https://github.com/MrMilkDragon/AImanity
+URL:            https://github.com/MrMilkDragon/mabee
 BuildArch:      x86_64
 AutoReqProv:    no
 Requires:       glibc >= 2.36, @LINKED@

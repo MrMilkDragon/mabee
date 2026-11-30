@@ -1,10 +1,10 @@
-# AImanity 0.0.6 Fluorine
+# mabee 0.0.6 Fluorine
 
 [English](../../README.md) · [Все языки](../../README.md) · Apache-2.0
 
 ## Загрузка и статус
 
-[Скачать 0.0.6 Fluorine](https://github.com/MrMilkDragon/AImanity/releases/tag/v0.0.6) · [Проверка установки и испытания на устройствах](release-status.md)
+[Скачать 0.0.6 Fluorine](https://github.com/MrMilkDragon/mabee/releases/tag/v0.0.6) · [Проверка установки и испытания на устройствах](release-status.md)
 
 Установите версию 0.0.6 заново. При первом запуске рабочее пространство пустое. Можно создать гостевую систему Android или Linux, подключить удалённое устройство или дать доступ к рабочему столу хоста для одной задачи.
 

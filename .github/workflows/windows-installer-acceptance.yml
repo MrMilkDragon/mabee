@@ -41,7 +41,7 @@ jobs:
           $drives | ForEach-Object { 'Free on {0}: {1:N1} GiB' -f $_.Root, ($_.Free / 1GB) }
           $os = Get-CimInstance Win32_OperatingSystem
           '{0} build {1}, RAM {2:N1} GiB' -f $os.Caption, $os.BuildNumber, ($os.TotalVisibleMemorySize / 1MB)
-          $root = Join-Path $drives[0].Root "AImanity-QA-$env:GITHUB_RUN_ID"
+          $root = Join-Path $drives[0].Root "mabee-QA-$env:GITHUB_RUN_ID"
           New-Item -ItemType Directory -Path (Join-Path $root 'profile') | Out-Null
           "AIMANITY_QA_ROOT=$root" >> $env:GITHUB_ENV
       - name: Locate native controls on the Windows desktop
@@ -62,7 +62,7 @@ jobs:
           $setup = (Get-ChildItem "$env:AIMANITY_QA_ROOT/candidate/*.exe" -File).FullName
           $client = Join-Path $env:AIMANITY_QA_ROOT 'installed/ai-phone-client.exe'
           foreach ($program in @($setup, $client)) {
-            New-NetFirewallRule -DisplayName "AImanity offline QA $program" -Program $program -Direction Outbound -Action Block -RemoteAddress Internet | Out-Null
+            New-NetFirewallRule -DisplayName "mabee offline QA $program" -Program $program -Direction Outbound -Action Block -RemoteAddress Internet | Out-Null
           }
       - name: Install the exact signed EXE
         env:
@@ -73,9 +73,9 @@ jobs:
         shell: pwsh
         run: |
           $env:AIMANITY_QA_CLIENT = Join-Path $env:AIMANITY_QA_ROOT 'installed/ai-phone-client.exe'
-          cargo test --locked --manifest-path apps/native/Cargo.toml --bin aimanity-native windows_empty_workbench -- --ignored --nocapture
+          cargo test --locked --manifest-path apps/native/Cargo.toml --bin mabee-native windows_empty_workbench -- --ignored --nocapture
       - name: Create on-demand guests and reopen both devices
-        run: cargo test --locked --manifest-path apps/native/Cargo.toml --bin aimanity-native windows_installed_guests -- --ignored --nocapture
+        run: cargo test --locked --manifest-path apps/native/Cargo.toml --bin mabee-native windows_installed_guests -- --ignored --nocapture
       - name: Retain isolated workbench evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

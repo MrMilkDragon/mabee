@@ -81,7 +81,7 @@ impl Default for Location {
             tile_error: false,
             cache: PathBuf::new(),
             http: reqwest::Client::builder()
-                .user_agent(concat!("AImanity/", env!("CARGO_PKG_VERSION")))
+                .user_agent(concat!("mabee/", env!("CARGO_PKG_VERSION")))
                 .timeout(Duration::from_secs(10))
                 .build()
                 .expect("map HTTP client"),

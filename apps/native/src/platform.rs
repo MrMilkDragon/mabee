@@ -309,14 +309,14 @@ pub fn menu() -> iced::Task<crate::Message> {
         #[unsafe(super(NSObject))]
         #[thread_kind = MainThreadOnly]
         #[ivars = UnboundedSender<crate::Message>]
-        struct AImanityMenuActions;
+        struct mabeeMenuActions;
 
-        impl AImanityMenuActions {
-            #[unsafe(method(uninstallAImanity:))]
+        impl mabeeMenuActions {
+            #[unsafe(method(uninstallmabee:))]
             fn uninstall(&self, _item: &NSMenuItem) {
                 let _ = self.ivars().unbounded_send(crate::Message::Uninstall);
             }
-            #[unsafe(method(quitAImanity:))]
+            #[unsafe(method(quitmabee:))]
             fn quit(&self, _item: &NSMenuItem) {
                 let _ = self.ivars().unbounded_send(crate::Message::Quit);
             }
@@ -334,21 +334,21 @@ pub fn menu() -> iced::Task<crate::Message> {
         .itemAtIndex(application.numberOfItems() - 1)
         .expect("quit item");
     let (sender, receiver) = unbounded();
-    let actions: Retained<AImanityMenuActions> = unsafe {
+    let actions: Retained<mabeeMenuActions> = unsafe {
         msg_send![
-            super(main.alloc::<AImanityMenuActions>().set_ivars(sender)),
+            super(main.alloc::<mabeeMenuActions>().set_ivars(sender)),
             init
         ]
     };
     unsafe {
-        quit.setAction(Some(sel!(quitAImanity:)));
+        quit.setAction(Some(sel!(quitmabee:)));
         quit.setTarget(Some(&actions));
     }
     let uninstall = unsafe {
         NSMenuItem::initWithTitle_action_keyEquivalent(
             main.alloc(),
-            &NSString::from_str("Uninstall AImanity…"),
-            Some(sel!(uninstallAImanity:)),
+            &NSString::from_str("Uninstall mabee…"),
+            Some(sel!(uninstallmabee:)),
             &NSString::from_str(""),
         )
     };
